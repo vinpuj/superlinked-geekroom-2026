@@ -100,7 +100,7 @@ def cmd_demo(args: argparse.Namespace) -> None:
         save_case(case)
         render_case(case)
         results.append(case)
-    (OUT / "approvals.json").write_text(json.dumps(agent.approvals, indent=2))
+    (OUT / "approvals.json").write_text(json.dumps(agent.approvals, indent=2), encoding="utf-8")
     t = Table(title="Koffee-with-Karan-hamper run summary", box=box.ROUNDED)
     for c in ("case", "type", "decision", "needs a person"):
         t.add_column(c)
@@ -146,12 +146,12 @@ def cmd_resolve(args: argparse.Namespace) -> None:
 
 def cmd_approve(args: argparse.Namespace) -> None:
     p = OUT / "approvals.json"
-    items = json.loads(p.read_text()) if p.exists() else []
+    items = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
     a = next((i for i in items if i["id"] == args.id), None)
     if not a:
         sys.exit(f"no such approval {args.id}")
     a["status"] = "approved_by_human"
-    p.write_text(json.dumps(items, indent=2))
+    p.write_text(json.dumps(items, indent=2), encoding="utf-8")
     console.print(f"[green]{args.id} approved[/]: {a['action']} ₹{a['amount_inr']:,.0f} → {a['payee']} (mock API call recorded; nothing real moved)")
 
 
@@ -162,6 +162,9 @@ def cmd_eval(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):  # Windows consoles default to cp1252; rupee signs and Devanagari need UTF-8
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     if args_nocache := ("--no-cache" in sys.argv):
         sys.argv.remove("--no-cache")
         os.environ["KOFFEE_HAMPER_NOCACHE"] = "1"

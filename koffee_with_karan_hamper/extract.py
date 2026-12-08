@@ -35,7 +35,7 @@ def detect_language(text: str) -> str:
 def ingest(path: Path) -> dict[str, Any]:
     """Return {kind, channel, text, language, sender_phone, confidence, notes} for any supported input file."""
     meta_path = path.with_suffix(".meta.json")
-    meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
     ext = path.suffix.lower()
     out: dict[str, Any] = {"file": path.name, "channel": meta.get("channel", "file"), "sender_phone": meta.get("sender_phone"),
                            "forwarded_note": meta.get("forwarded_note"), "notes": []}

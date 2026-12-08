@@ -319,5 +319,5 @@ class Agent:
 def save_case(case: dict[str, Any]) -> Path:
     OUT.mkdir(parents=True, exist_ok=True)
     p = OUT / f"{case['case_id']}.json"
-    p.write_text(json.dumps(case, ensure_ascii=False, indent=2, default=str))
+    p.write_text(json.dumps(case, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     return p

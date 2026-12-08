@@ -90,7 +90,7 @@ def _timed(model: str, task: str, fn, payload: Any = None):
     use_cache = payload is not None and not os.environ.get("KOFFEE_HAMPER_NOCACHE")
     path = _key(model, task, payload) if use_cache else None
     if path and path.exists():
-        res = json.loads(path.read_text())
+        res = json.loads(path.read_text(encoding="utf-8"))
         USAGE.add(model, task + " (cached)", 0.0, 0)
         return res
     t = time.time()
@@ -98,7 +98,7 @@ def _timed(model: str, task: str, fn, payload: Any = None):
     USAGE.add(model, task, _credits(res), (time.time() - t) * 1000)
     if path:
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(res, default=str, ensure_ascii=False))
+        path.write_text(json.dumps(res, default=str, ensure_ascii=False), encoding="utf-8")
     return res
 
 
@@ -204,7 +204,7 @@ def chat(messages: list[dict[str, Any]], *, model: str = M_LLM, max_tokens: int 
     cpath = _key(model, "chat", body) if not os.environ.get("KOFFEE_HAMPER_NOCACHE") else None
     if cpath and cpath.exists():
         USAGE.add(model, "generate (cached)", 0.0, 0)
-        return json.loads(cpath.read_text())["content"]
+        return json.loads(cpath.read_text(encoding="utf-8"))["content"]
     t = time.time()
     for attempt in range(retries):
         r = httpx.post(f"{BASE_URL}/v1/chat/completions", headers=headers, json=body, timeout=300)
@@ -218,7 +218,7 @@ def chat(messages: list[dict[str, Any]], *, model: str = M_LLM, max_tokens: int 
         content = j["choices"][0]["message"]["content"] or ""
         if cpath:
             CACHE_DIR.mkdir(parents=True, exist_ok=True)
-            cpath.write_text(json.dumps({"content": content}, ensure_ascii=False))
+            cpath.write_text(json.dumps({"content": content}, ensure_ascii=False), encoding="utf-8")
         return content
     raise RuntimeError("SIE chat completion unavailable after retries")
 

@@ -49,7 +49,7 @@ class ReviewQueue:
 
     def __init__(self, path: Path | None = None) -> None:
         self.path = path or OUT / "review_queue.json"
-        self.items: list[dict[str, Any]] = json.loads(self.path.read_text()) if self.path.exists() else []
+        self.items: list[dict[str, Any]] = json.loads(self.path.read_text(encoding="utf-8")) if self.path.exists() else []
 
     def add(self, item: dict[str, Any]) -> str:
         item = {**item, "id": f"REV-{len(self.items) + 1:03d}", "status": "open"}
@@ -59,7 +59,7 @@ class ReviewQueue:
 
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(self.items, ensure_ascii=False, indent=2))
+        self.path.write_text(json.dumps(self.items, ensure_ascii=False, indent=2), encoding="utf-8")
 
     def reset(self) -> None:
         self.items = []

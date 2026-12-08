@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def run(console) -> dict:
-    data = json.loads((HERE / "match_set.json").read_text())
+    data = json.loads((HERE / "match_set.json").read_text(encoding="utf-8"))
     matcher = Matcher(Masters())
     rows, stats = [], {"answerable": 0, "correct": 0, "wrong": 0, "abstained_answerable": 0, "unanswerable": 0, "correct_abstain": 0, "false_accept": 0,
                        "base_correct": 0, "base_false_accept": 0}
@@ -57,6 +57,6 @@ def run(console) -> dict:
         if not r["ok"]:
             console.print(f"  [yellow]miss[/] {r['store']:<8} {r['query']!r:<42} expected {r['expected']} got {r['predicted']} ({r['status']}, baseline {r['baseline']})")
     out = {"stats": stats, "rows": rows, "sie": sie.USAGE.summary()}
-    (HERE / "results.json").write_text(json.dumps(out, ensure_ascii=False, indent=2, default=str))
+    (HERE / "results.json").write_text(json.dumps(out, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     console.print(f"[dim]SIE: {out['sie']['total_calls']} calls, {out['sie']['total_credits']} credits. Details in eval/results.json[/]")
     return out
