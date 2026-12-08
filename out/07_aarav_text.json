@@ -1,0 +1,241 @@
+{
+  "case_id": "07_aarav_text",
+  "input": {
+    "file": "07_aarav_text.txt",
+    "modality": "text",
+    "channel": "whatsapp",
+    "language": "en",
+    "doc_type": "customer_order",
+    "doc_type_confidence": 0.802,
+    "text": "Hi, this is Neha from Aarav Fintech. We need 200 Royal Diwali Hamper delivered to our Mumbai office by 20 Oct. Please bill on credit as usual.",
+    "notes": []
+  },
+  "extraction": {
+    "customer_name_mentioned": "Aarav Fintech",
+    "items": [
+      {
+        "reference": "Royal Diwali Hamper",
+        "qty": 200,
+        "notes": null,
+        "confidence": 0.88
+      }
+    ],
+    "delivery_date": "2026-10-20",
+    "delivery_city": "Mumbai",
+    "advance_amount_inr": null,
+    "payment_reference": null,
+    "add_on_to_previous_order": false,
+    "special_instructions": "bill on credit as usual",
+    "_fields": {
+      "customer_name_mentioned": {
+        "value": "Aarav Fintech",
+        "confidence": 0.95,
+        "support": "span-model"
+      },
+      "delivery_date": {
+        "value": "2026-10-20",
+        "confidence": 0.85,
+        "support": "normalised"
+      },
+      "delivery_city": {
+        "value": "Mumbai",
+        "confidence": 0.88,
+        "support": "substring"
+      }
+    }
+  },
+  "items": [
+    {
+      "reference": "Royal Diwali Hamper",
+      "sku": "GFT-1003",
+      "name": "Royal Diwali Hamper",
+      "match_confidence": 0.981,
+      "qty_requested": 200,
+      "qty_fillable": 60,
+      "unit_price": 4800,
+      "gst_pct": 12,
+      "line_total_incl_gst": 322560.0,
+      "status": "partial"
+    }
+  ],
+  "order_total_incl_gst": 322560.0,
+  "advance_verified": 0.0,
+  "matches": [
+    {
+      "role": "customer",
+      "query": "+91 98190 22222",
+      "store": "customer",
+      "status": "matched",
+      "reason": "exact_key",
+      "message": "CUST-002 (99% confidence, exact identifier)",
+      "best": {
+        "id": "CUST-002",
+        "name": "Aarav Fintech Solutions",
+        "confidence": 0.99,
+        "evidence": {
+          "exact_key": 1.0
+        }
+      },
+      "candidates": [
+        {
+          "id": "CUST-002",
+          "name": "Aarav Fintech Solutions",
+          "confidence": 0.99,
+          "evidence": {
+            "exact_key": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "role": "product",
+      "reference": "Royal Diwali Hamper",
+      "query": "Royal Diwali Hamper",
+      "store": "product",
+      "status": "matched",
+      "reason": "confident",
+      "message": "GFT-1003 (98% confidence)",
+      "best": {
+        "id": "GFT-1003",
+        "name": "Royal Diwali Hamper",
+        "confidence": 0.981,
+        "evidence": {
+          "dense": 0.714,
+          "sparse": 1.0,
+          "lexical": 1.0,
+          "hybrid": 0.857,
+          "rerank": 1.0
+        }
+      },
+      "candidates": [
+        {
+          "id": "GFT-1003",
+          "name": "Royal Diwali Hamper",
+          "confidence": 0.981,
+          "evidence": {
+            "dense": 0.714,
+            "sparse": 1.0,
+            "lexical": 1.0,
+            "hybrid": 0.857,
+            "rerank": 1.0
+          }
+        },
+        {
+          "id": "GFT-1001",
+          "name": "Premium Diwali Gift Box",
+          "confidence": 0.006,
+          "evidence": {
+            "dense": 0.496,
+            "sparse": 0.302,
+            "lexical": 0.171,
+            "hybrid": 0.36,
+            "rerank": 0.963
+          }
+        },
+        {
+          "id": "GFT-1002",
+          "name": "Classic Diwali Gift Box",
+          "confidence": 0.005,
+          "evidence": {
+            "dense": 0.473,
+            "sparse": 0.292,
+            "lexical": 0.171,
+            "hybrid": 0.346,
+            "rerank": 0.952
+          }
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R-STOCK",
+      "outcome": "partial",
+      "detail": "GFT-1003 Royal Diwali Hamper: asked 200, only 60 in stock; can fill 60 now, 140 short."
+    },
+    {
+      "id": "R-LEAD",
+      "outcome": "pass",
+      "detail": "GFT-1003: 8 days to delivery, lead time 5."
+    },
+    {
+      "id": "R-CREDIT",
+      "outcome": "hold",
+      "detail": "Aarav Fintech Solutions: outstanding ₹185,000 + this order ₹322,560 = ₹507,560, above the ₹200,000 credit limit.",
+      "exposure": 507560.0,
+      "limit": 200000
+    }
+  ],
+  "decision": {
+    "status": "hold",
+    "reasons": [
+      "GFT-1003 Royal Diwali Hamper: asked 200, only 60 in stock; can fill 60 now, 140 short.",
+      "Aarav Fintech Solutions: outstanding ₹185,000 + this order ₹322,560 = ₹507,560, above the ₹200,000 credit limit."
+    ],
+    "summary": "Order from Aarav Fintech Solutions is held by a rule; nothing is committed."
+  },
+  "messages": [
+    {
+      "to": "customer:Neha",
+      "language": "en",
+      "kind": "order_hold",
+      "text": "Hi Neha, we are currently holding your order to ensure everything is processed correctly. Please let us know if you need any assistance with the next steps. We look forward to hearing from you soon.",
+      "source": "llm",
+      "numeric_check": {
+        "ok": true,
+        "unexpected_numbers": []
+      },
+      "guard": {
+        "verdict": "Safe",
+        "categories": "None",
+        "gliguard_unsafe": 0.0
+      },
+      "commits_money": false,
+      "status": "ready_to_send"
+    }
+  ],
+  "approvals": [],
+  "sie_calls": [
+    {
+      "model": "fastino/GLiNER2.5-Decide",
+      "task": "classify (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "task": "generate (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "fastino/gliner2-large-v1",
+      "task": "entities (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "task": "embed (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "task": "rerank (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "task": "generate (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "fastino/gliguard-LLMGuardrails-300M",
+      "task": "guard (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3Guard-Gen-4B",
+      "task": "generate (cached)",
+      "credits": 0.0
+    }
+  ],
+  "sie_credits": 0.0
+}

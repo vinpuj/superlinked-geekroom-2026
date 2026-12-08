@@ -1,0 +1,296 @@
+{
+  "case_id": "05_graffiti_kachha_bill",
+  "input": {
+    "file": "05_graffiti_kachha_bill.png",
+    "modality": "image",
+    "channel": "whatsapp-photo",
+    "language": "hinglish",
+    "doc_type": "supplier_invoice",
+    "doc_type_confidence": 0.656,
+    "text": "GRAFFITI VENDOR - KACHHA BILL\nDATE 10-10-26\nSANKALP GIFTING PUNE\n\nWALL PANEL (GRAFFITI) 4 x 1200 = 4800\n\nDELIVERY - 0\nTOTAL 4800/-\n\nCASH / UPI MIL GAYA\n\n- SIGN",
+    "notes": []
+  },
+  "extraction": {
+    "invoice_number": null,
+    "invoice_date": "2026-10-10",
+    "supplier_name": "GRAFFITI VENDOR",
+    "supplier_gstin": null,
+    "supplier_phone": null,
+    "supplier_upi": null,
+    "recipient_name": "SANKALP GIFTING PUNE",
+    "recipient_gstin": null,
+    "po_reference": null,
+    "items": [
+      {
+        "item_code": null,
+        "description": "WALL PANEL (GRAFFITI)",
+        "hsn": null,
+        "qty": 4,
+        "unit_price": 1200,
+        "amount": 4800,
+        "gst_rate_pct": null,
+        "confidence": 0.88
+      }
+    ],
+    "subtotal": null,
+    "gst_total": null,
+    "grand_total": 4800,
+    "payment_reference": null,
+    "advance_paid": null,
+    "delivery_date": null,
+    "checks": {
+      "lines_sum_to_subtotal": null,
+      "subtotal_plus_gst_equals_total": null
+    },
+    "_fields": {
+      "invoice_date": {
+        "value": "2026-10-10",
+        "confidence": 0.85,
+        "support": "normalised"
+      },
+      "supplier_name": {
+        "value": "GRAFFITI VENDOR",
+        "confidence": 0.92,
+        "support": "span-model"
+      },
+      "recipient_name": {
+        "value": "SANKALP GIFTING PUNE",
+        "confidence": 0.88,
+        "support": "substring"
+      },
+      "grand_total": {
+        "value": 4800,
+        "confidence": 0.9,
+        "support": "span-model"
+      }
+    }
+  },
+  "items": [
+    {
+      "description": "WALL PANEL (GRAFFITI)",
+      "sku": "GFT-4001",
+      "match_confidence": 0.999,
+      "qty": 4,
+      "unit_price": 1200,
+      "amount": 4800,
+      "kind": "item"
+    }
+  ],
+  "matches": [
+    {
+      "role": "supplier",
+      "reference": "GRAFFITI VENDOR",
+      "query": "GRAFFITI VENDOR",
+      "store": "supplier",
+      "status": "no_confident_match",
+      "reason": "ambiguous",
+      "message": "No confident match found (ambiguous between SUP-311 Grafitti Wall Art Studio vs SUP-310 Graffiti Walls Decor)",
+      "best": null,
+      "candidates": [
+        {
+          "id": "SUP-311",
+          "name": "Grafitti Wall Art Studio",
+          "confidence": 0.33,
+          "evidence": {
+            "dense": 0.464,
+            "sparse": 0.0,
+            "lexical": 0.24,
+            "hybrid": 0.304,
+            "rerank": 0.917
+          }
+        },
+        {
+          "id": "SUP-310",
+          "name": "Graffiti Walls Decor",
+          "confidence": 0.259,
+          "evidence": {
+            "dense": 0.435,
+            "sparse": 0.0,
+            "lexical": 0.393,
+            "hybrid": 0.335,
+            "rerank": 0.507
+          }
+        },
+        {
+          "id": "SUP-117",
+          "name": "Sai Phool Wala Bouquets",
+          "confidence": 0.0,
+          "evidence": {
+            "dense": 0.356,
+            "sparse": 1.0,
+            "lexical": 0.029,
+            "hybrid": 0.387,
+            "rerank": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "role": "product",
+      "reference": "WALL PANEL (GRAFFITI)",
+      "query": "WALL PANEL (GRAFFITI)",
+      "store": "product",
+      "status": "matched",
+      "reason": "confident",
+      "message": "GFT-4001 (100% confidence)",
+      "best": {
+        "id": "GFT-4001",
+        "name": "Graffiti Wall Decor Panel",
+        "confidence": 0.999,
+        "evidence": {
+          "dense": 0.598,
+          "sparse": 0.0,
+          "lexical": 0.548,
+          "hybrid": 0.464,
+          "rerank": 0.999
+        }
+      },
+      "candidates": [
+        {
+          "id": "GFT-4001",
+          "name": "Graffiti Wall Decor Panel",
+          "confidence": 0.999,
+          "evidence": {
+            "dense": 0.598,
+            "sparse": 0.0,
+            "lexical": 0.548,
+            "hybrid": 0.464,
+            "rerank": 0.999
+          }
+        },
+        {
+          "id": "GFT-4002",
+          "name": "Decorative Graffiti Canvas",
+          "confidence": 0.058,
+          "evidence": {
+            "dense": 0.525,
+            "sparse": 0.0,
+            "lexical": 0.267,
+            "hybrid": 0.342,
+            "rerank": 0.193
+          }
+        },
+        {
+          "id": "GFT-5002",
+          "name": "Gift Wrap & Ribbon Kit",
+          "confidence": 0.0,
+          "evidence": {
+            "dense": 0.44,
+            "sparse": 1.0,
+            "lexical": 0.0,
+            "hybrid": 0.42,
+            "rerank": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R-GSTIN",
+      "outcome": "info",
+      "detail": "No GSTIN on the document (unregistered supplier or kachha bill): no input tax credit can be claimed."
+    },
+    {
+      "id": "R-MATH",
+      "outcome": "pass",
+      "detail": "Line amounts and totals reconcile."
+    }
+  ],
+  "money": {
+    "grand_total": 4800.0,
+    "paid_per_ledger": 0.0,
+    "payable": 4800.0
+  },
+  "supplier_hint": {
+    "supplier": "SUP-310",
+    "basis": "catalogue links GFT-4001 to SUP-310",
+    "accepted": false
+  },
+  "decision": {
+    "status": "needs_review",
+    "reasons": [
+      "No confident match found (ambiguous between SUP-311 Grafitti Wall Art Studio vs SUP-310 Graffiti Walls Decor)"
+    ],
+    "summary": "Bill from GRAFFITI VENDOR: the agent will not guess the vendor; routed to a person with the candidates."
+  },
+  "approvals": [],
+  "messages": [
+    {
+      "to": "internal:owner",
+      "language": "en",
+      "kind": "order_hold",
+      "text": "[GiftDesk] Needs a person. Bill (no number), ₹4,800: No confident match found (ambiguous between SUP-311 Grafitti Wall Art Studio vs SUP-310 Graffiti Walls Decor)",
+      "source": "internal notice (no LLM)",
+      "numeric_check": {
+        "ok": true,
+        "unexpected_numbers": []
+      },
+      "guard": {
+        "verdict": "Safe",
+        "categories": "None",
+        "gliguard_unsafe": 0.0
+      },
+      "commits_money": false,
+      "status": "ready_to_send"
+    }
+  ],
+  "sie_calls": [
+    {
+      "model": "zai-org/GLM-OCR",
+      "task": "ocr (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "fastino/GLiNER2.5-Decide",
+      "task": "classify (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "task": "generate (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "fastino/gliner2-large-v1",
+      "task": "entities (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "task": "embed (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "task": "rerank (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "task": "embed (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "task": "rerank (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "task": "generate (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "fastino/gliguard-LLMGuardrails-300M",
+      "task": "guard (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3Guard-Gen-4B",
+      "task": "generate (cached)",
+      "credits": 0.0
+    }
+  ],
+  "sie_credits": 0.0
+}

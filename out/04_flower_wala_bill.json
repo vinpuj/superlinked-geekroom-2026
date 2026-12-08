@@ -1,0 +1,426 @@
+{
+  "case_id": "04_flower_wala_bill",
+  "input": {
+    "file": "04_flower_wala_bill.pdf",
+    "modality": "pdf",
+    "channel": "whatsapp-pdf",
+    "language": "en",
+    "doc_type": "supplier_invoice",
+    "doc_type_confidence": 0.391,
+    "text": "<!-- image -->\n\n## साई फूल वाला  |\n\nFresh flowers - bouquets - decoration   Shop 4, Laxmi Road, Pune\n\nGSTIN 27BKLPS7733Q1Z1    Ph +91 98900 11117\n\nBill no. 0087            dt 11/10/26 To: Sankalp Gifting Co (Baner)\n\nRose bouquet premium  25 pcs  @ 650  = 16,250 Gerbera mix bouquet   10 pcs  @ 420  =  4,200 Delivery / tempo charges             =    300\n\nTotal 20,750  (GST 5% included, Rs 988) Delivered 12 Oct 2026 morning to Baner godown Paid 8,000 on UPI ref 628288334455, baki 12,750 UPI: saiphool@okaxis       Dhanyavad!",
+    "notes": []
+  },
+  "extraction": {
+    "invoice_number": "0087",
+    "invoice_date": "2026-10-11",
+    "supplier_name": "साई फूल वाला",
+    "supplier_gstin": "27BKLPS7733Q1Z1",
+    "supplier_phone": "+91 98900 11117",
+    "supplier_upi": "saiphool@okaxis",
+    "recipient_name": "Sankalp Gifting Co (Baner)",
+    "recipient_gstin": null,
+    "po_reference": null,
+    "items": [
+      {
+        "item_code": null,
+        "description": "Rose bouquet premium",
+        "hsn": null,
+        "qty": 25,
+        "unit_price": 650,
+        "amount": 16250,
+        "gst_rate_pct": null,
+        "confidence": 0.88
+      },
+      {
+        "item_code": null,
+        "description": "Gerbera mix bouquet",
+        "hsn": null,
+        "qty": 10,
+        "unit_price": 420,
+        "amount": 4200,
+        "gst_rate_pct": null,
+        "confidence": 0.88
+      },
+      {
+        "item_code": null,
+        "description": "Delivery / tempo charges",
+        "hsn": null,
+        "qty": null,
+        "unit_price": null,
+        "amount": 300,
+        "gst_rate_pct": null,
+        "confidence": 0.88
+      }
+    ],
+    "subtotal": null,
+    "gst_total": 988,
+    "grand_total": 20750,
+    "payment_reference": "628288334455",
+    "advance_paid": 8000,
+    "delivery_date": "2026-10-12",
+    "checks": {
+      "lines_sum_to_subtotal": null,
+      "subtotal_plus_gst_equals_total": null
+    },
+    "_fields": {
+      "invoice_number": {
+        "value": "0087",
+        "confidence": 0.85,
+        "support": "span-model"
+      },
+      "invoice_date": {
+        "value": "2026-10-11",
+        "confidence": 0.85,
+        "support": "normalised"
+      },
+      "supplier_name": {
+        "value": "साई फूल वाला",
+        "confidence": 0.88,
+        "support": "substring"
+      },
+      "supplier_gstin": {
+        "value": "27BKLPS7733Q1Z1",
+        "confidence": 0.99,
+        "support": "checksum-valid"
+      },
+      "supplier_phone": {
+        "value": "+91 98900 11117",
+        "confidence": 0.92,
+        "support": "span-model"
+      },
+      "supplier_upi": {
+        "value": "saiphool@okaxis",
+        "confidence": 0.88,
+        "support": "substring"
+      },
+      "recipient_name": {
+        "value": "Sankalp Gifting Co (Baner)",
+        "confidence": 0.95,
+        "support": "span-model"
+      },
+      "gst_total": {
+        "value": 988,
+        "confidence": 0.88,
+        "support": "substring"
+      },
+      "grand_total": {
+        "value": 20750,
+        "confidence": 0.8,
+        "support": "span-model"
+      },
+      "payment_reference": {
+        "value": "628288334455",
+        "confidence": 0.99,
+        "support": "span-model"
+      },
+      "advance_paid": {
+        "value": 8000,
+        "confidence": 0.88,
+        "support": "span-model"
+      },
+      "delivery_date": {
+        "value": "2026-10-12",
+        "confidence": 0.85,
+        "support": "normalised"
+      }
+    }
+  },
+  "items": [
+    {
+      "description": "Rose bouquet premium",
+      "sku": "GFT-3002",
+      "match_confidence": 0.979,
+      "qty": 25,
+      "unit_price": 650,
+      "amount": 16250,
+      "kind": "item"
+    },
+    {
+      "description": "Gerbera mix bouquet",
+      "sku": "GFT-3001",
+      "match_confidence": 0.982,
+      "qty": 10,
+      "unit_price": 420,
+      "amount": 4200,
+      "kind": "item"
+    },
+    {
+      "description": "Delivery / tempo charges",
+      "qty": null,
+      "unit_price": null,
+      "amount": 300,
+      "sku": null,
+      "kind": "charge"
+    }
+  ],
+  "matches": [
+    {
+      "role": "supplier",
+      "reference": "साई फूल वाला",
+      "query": "साई फूल वाला 27BKLPS7733Q1Z1 +91 98900 11117 saiphool@okaxis",
+      "store": "supplier",
+      "status": "matched",
+      "reason": "exact_key",
+      "message": "SUP-117 (99% confidence, exact identifier)",
+      "best": {
+        "id": "SUP-117",
+        "name": "Sai Phool Wala Bouquets",
+        "confidence": 0.99,
+        "evidence": {
+          "exact_key": 1.0
+        }
+      },
+      "candidates": [
+        {
+          "id": "SUP-117",
+          "name": "Sai Phool Wala Bouquets",
+          "confidence": 0.99,
+          "evidence": {
+            "exact_key": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "role": "product",
+      "reference": "Rose bouquet premium",
+      "query": "Rose bouquet premium",
+      "store": "product",
+      "status": "matched",
+      "reason": "confident",
+      "message": "GFT-3002 (98% confidence)",
+      "best": {
+        "id": "GFT-3002",
+        "name": "Premium Rose Bouquet",
+        "confidence": 0.979,
+        "evidence": {
+          "dense": 0.702,
+          "sparse": 1.0,
+          "lexical": 0.76,
+          "hybrid": 0.779,
+          "rerank": 1.0
+        }
+      },
+      "candidates": [
+        {
+          "id": "GFT-3002",
+          "name": "Premium Rose Bouquet",
+          "confidence": 0.979,
+          "evidence": {
+            "dense": 0.702,
+            "sparse": 1.0,
+            "lexical": 0.76,
+            "hybrid": 0.779,
+            "rerank": 1.0
+          }
+        },
+        {
+          "id": "GFT-3001",
+          "name": "Seasonal Flower Bouquet (Medium)",
+          "confidence": 0.006,
+          "evidence": {
+            "dense": 0.456,
+            "sparse": 0.396,
+            "lexical": 0.292,
+            "hybrid": 0.395,
+            "rerank": 0.308
+          }
+        },
+        {
+          "id": "GFT-1001",
+          "name": "Premium Diwali Gift Box",
+          "confidence": 0.0,
+          "evidence": {
+            "dense": 0.48,
+            "sparse": 0.307,
+            "lexical": 0.296,
+            "hybrid": 0.39,
+            "rerank": 0.001
+          }
+        }
+      ]
+    },
+    {
+      "role": "product",
+      "reference": "Gerbera mix bouquet",
+      "query": "Gerbera mix bouquet",
+      "store": "product",
+      "status": "matched",
+      "reason": "confident",
+      "message": "GFT-3001 (98% confidence)",
+      "best": {
+        "id": "GFT-3001",
+        "name": "Seasonal Flower Bouquet (Medium)",
+        "confidence": 0.982,
+        "evidence": {
+          "dense": 0.607,
+          "sparse": 1.0,
+          "lexical": 0.727,
+          "hybrid": 0.722,
+          "rerank": 0.982
+        }
+      },
+      "candidates": [
+        {
+          "id": "GFT-3001",
+          "name": "Seasonal Flower Bouquet (Medium)",
+          "confidence": 0.982,
+          "evidence": {
+            "dense": 0.607,
+            "sparse": 1.0,
+            "lexical": 0.727,
+            "hybrid": 0.722,
+            "rerank": 0.982
+          }
+        },
+        {
+          "id": "GFT-3002",
+          "name": "Premium Rose Bouquet",
+          "confidence": 0.011,
+          "evidence": {
+            "dense": 0.533,
+            "sparse": 0.582,
+            "lexical": 0.333,
+            "hybrid": 0.483,
+            "rerank": 0.037
+          }
+        },
+        {
+          "id": "GFT-1003",
+          "name": "Royal Diwali Hamper",
+          "confidence": 0.0,
+          "evidence": {
+            "dense": 0.428,
+            "sparse": 0.0,
+            "lexical": 0.026,
+            "hybrid": 0.222,
+            "rerank": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R-GSTIN",
+      "outcome": "pass",
+      "detail": "GSTIN 27BKLPS7733Q1Z1 valid (checksum) and matches the supplier master."
+    },
+    {
+      "id": "R-MATH",
+      "outcome": "pass",
+      "detail": "Line amounts and totals reconcile."
+    },
+    {
+      "id": "R-3WAY",
+      "outcome": "pass",
+      "detail": "Matches PO-7752 on item, quantity and rate (tolerance 2.0%)."
+    },
+    {
+      "id": "R-ADVANCE",
+      "outcome": "pass",
+      "detail": "Advance ₹8,000 verified in ledger (ref 628288334455)."
+    }
+  ],
+  "money": {
+    "grand_total": 20750.0,
+    "paid_per_ledger": 8000.0,
+    "payable": 12750.0
+  },
+  "decision": {
+    "status": "ready_for_approval",
+    "reasons": [
+      "All checks passed."
+    ],
+    "summary": "Bill 0087 from Sai Phool Wala Bouquets matches its PO. ₹12,750 payable; payout waits for a person."
+  },
+  "approvals": [
+    {
+      "id": "APR-003",
+      "case": "04_flower_wala_bill",
+      "action": "pay_supplier_via_upi",
+      "amount_inr": 12750.0,
+      "payee": "SUP-117",
+      "detail": "bill 0087 to saiphool@okaxis",
+      "status": "pending_human_approval"
+    }
+  ],
+  "messages": [
+    {
+      "to": "supplier:SUP-117",
+      "language": "hinglish",
+      "kind": "supplier_ack",
+      "text": "Hi, yeh hai bill 0087 ka acknowledgement. Total payable amount ₹12,750 hai. Please confirm receipt of this message.",
+      "source": "llm",
+      "numeric_check": {
+        "ok": true,
+        "unexpected_numbers": []
+      },
+      "guard": {
+        "verdict": "Safe",
+        "categories": "None",
+        "gliguard_unsafe": 0.0
+      },
+      "commits_money": true,
+      "status": "awaiting_approval"
+    }
+  ],
+  "sie_calls": [
+    {
+      "model": "docling",
+      "task": "doc_to_markdown (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "fastino/GLiNER2.5-Decide",
+      "task": "classify (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "task": "generate (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "fastino/gliner2-large-v1",
+      "task": "entities (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "task": "embed (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "task": "rerank (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "task": "embed (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "task": "rerank (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "task": "generate (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "fastino/gliguard-LLMGuardrails-300M",
+      "task": "guard (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3Guard-Gen-4B",
+      "task": "generate (cached)",
+      "credits": 0.0
+    }
+  ],
+  "sie_credits": 0.0
+}

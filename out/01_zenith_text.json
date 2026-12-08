@@ -1,0 +1,330 @@
+{
+  "case_id": "01_zenith_text",
+  "input": {
+    "file": "01_zenith_text.txt",
+    "modality": "text",
+    "channel": "whatsapp",
+    "language": "hinglish",
+    "doc_type": "customer_order",
+    "doc_type_confidence": 0.451,
+    "text": "Namaste bhaiya, Zenith Pharma se Rohit bol raha hu. Diwali ke liye 50 Premium Diwali Box chahiye, 28 Oct tak Pune office me bhej dena. Logo wala card bhi lagana. Advance 1,00,000 UPI se bhej diya hai, UTR 628100123456.",
+    "notes": []
+  },
+  "extraction": {
+    "customer_name_mentioned": null,
+    "items": [
+      {
+        "reference": "Premium Diwali Box",
+        "qty": 50,
+        "notes": "Logo wala card bhi lagana",
+        "confidence": 0.88
+      }
+    ],
+    "delivery_date": "2026-10-28",
+    "delivery_city": "Pune",
+    "advance_amount_inr": 100000,
+    "payment_reference": "UTR 628100123456",
+    "add_on_to_previous_order": false,
+    "special_instructions": null,
+    "_fields": {
+      "delivery_date": {
+        "value": "2026-10-28",
+        "confidence": 0.85,
+        "support": "normalised"
+      },
+      "delivery_city": {
+        "value": "Pune",
+        "confidence": 0.88,
+        "support": "substring"
+      },
+      "advance_amount_inr": {
+        "value": 100000,
+        "confidence": 0.98,
+        "support": "span-model"
+      },
+      "payment_reference": {
+        "value": "UTR 628100123456",
+        "confidence": 0.83,
+        "support": "span-model"
+      }
+    }
+  },
+  "items": [
+    {
+      "reference": "Premium Diwali Box",
+      "sku": "GFT-1001",
+      "name": "Premium Diwali Gift Box",
+      "match_confidence": 0.914,
+      "qty_requested": 50,
+      "qty_fillable": 50,
+      "unit_price": 2450,
+      "gst_pct": 12,
+      "line_total_incl_gst": 137200.0,
+      "status": "ok"
+    }
+  ],
+  "order_total_incl_gst": 137200.0,
+  "advance_verified": 100000.0,
+  "matches": [
+    {
+      "role": "customer",
+      "query": "+91 98200 11111",
+      "store": "customer",
+      "status": "matched",
+      "reason": "exact_key",
+      "message": "CUST-001 (99% confidence, exact identifier)",
+      "best": {
+        "id": "CUST-001",
+        "name": "Zenith Pharma Pvt Ltd",
+        "confidence": 0.99,
+        "evidence": {
+          "exact_key": 1.0
+        }
+      },
+      "candidates": [
+        {
+          "id": "CUST-001",
+          "name": "Zenith Pharma Pvt Ltd",
+          "confidence": 0.99,
+          "evidence": {
+            "exact_key": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "role": "product",
+      "reference": "Premium Diwali Box",
+      "query": "Premium Diwali Box",
+      "store": "product",
+      "status": "matched",
+      "reason": "confident",
+      "message": "GFT-1001 (91% confidence)",
+      "best": {
+        "id": "GFT-1001",
+        "name": "Premium Diwali Gift Box",
+        "confidence": 0.914,
+        "evidence": {
+          "dense": 0.715,
+          "sparse": 1.0,
+          "lexical": 1.0,
+          "hybrid": 0.857,
+          "rerank": 1.0
+        }
+      },
+      "candidates": [
+        {
+          "id": "GFT-1001",
+          "name": "Premium Diwali Gift Box",
+          "confidence": 0.914,
+          "evidence": {
+            "dense": 0.715,
+            "sparse": 1.0,
+            "lexical": 1.0,
+            "hybrid": 0.857,
+            "rerank": 1.0
+          }
+        },
+        {
+          "id": "GFT-1002",
+          "name": "Classic Diwali Gift Box",
+          "confidence": 0.043,
+          "evidence": {
+            "dense": 0.604,
+            "sparse": 0.683,
+            "lexical": 0.379,
+            "hybrid": 0.552,
+            "rerank": 0.992
+          }
+        },
+        {
+          "id": "GFT-1003",
+          "name": "Royal Diwali Hamper",
+          "confidence": 0.027,
+          "evidence": {
+            "dense": 0.611,
+            "sparse": 0.387,
+            "lexical": 0.407,
+            "hybrid": 0.505,
+            "rerank": 0.999
+          }
+        }
+      ]
+    },
+    {
+      "role": "payment_payer",
+      "reference": "UPI/CR/628100123456/ZENITH PHARMA PVT/HDFC",
+      "query": "ZENITH PHARMA PVT",
+      "store": "customer",
+      "status": "matched",
+      "reason": "confident",
+      "message": "CUST-001 (99% confidence)",
+      "best": {
+        "id": "CUST-001",
+        "name": "Zenith Pharma Pvt Ltd",
+        "confidence": 0.987,
+        "evidence": {
+          "dense": 0.632,
+          "sparse": 1.0,
+          "lexical": 0.75,
+          "hybrid": 0.741,
+          "rerank": 0.987
+        }
+      },
+      "candidates": [
+        {
+          "id": "CUST-001",
+          "name": "Zenith Pharma Pvt Ltd",
+          "confidence": 0.987,
+          "evidence": {
+            "dense": 0.632,
+            "sparse": 1.0,
+            "lexical": 0.75,
+            "hybrid": 0.741,
+            "rerank": 0.987
+          }
+        },
+        {
+          "id": "CUST-004",
+          "name": "BluePeak Software Pvt Ltd",
+          "confidence": 0.0,
+          "evidence": {
+            "dense": 0.373,
+            "sparse": 0.188,
+            "lexical": 0.07,
+            "hybrid": 0.245,
+            "rerank": 0.0
+          }
+        },
+        {
+          "id": "CUST-003",
+          "name": "Kaveri Textiles Ltd",
+          "confidence": 0.0,
+          "evidence": {
+            "dense": 0.298,
+            "sparse": 0.0,
+            "lexical": 0.0,
+            "hybrid": 0.149,
+            "rerank": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R-STOCK",
+      "outcome": "pass",
+      "detail": "GFT-1001: 50 requested, 180 in stock."
+    },
+    {
+      "id": "R-LEAD",
+      "outcome": "pass",
+      "detail": "GFT-1001: 16 days to delivery, lead time 3."
+    },
+    {
+      "id": "R-ADVANCE",
+      "outcome": "pass",
+      "detail": "Advance ₹100,000 verified in ledger (ref UTR 628100123456, 2026-10-06).",
+      "amount": 100000.0
+    },
+    {
+      "id": "R-CREDIT",
+      "outcome": "pass",
+      "detail": "Exposure ₹157,200 within the ₹500,000 credit limit.",
+      "exposure": 157200.0,
+      "limit": 500000
+    }
+  ],
+  "decision": {
+    "status": "ready_for_approval",
+    "reasons": [
+      "All checks passed."
+    ],
+    "summary": "Order from Zenith Pharma Pvt Ltd: 1 line(s) matched, ₹137,200 incl. GST. Waiting for a person to approve."
+  },
+  "messages": [
+    {
+      "to": "customer:Rohit",
+      "language": "hinglish",
+      "kind": "order_confirmed",
+      "text": "Hi Rohit, aapka order 50 x Premium Diwali Gift Box ke liye confirm ho gaya hai. Total amount ₹137,200 hai aur delivery date 28 Oct 2026 rakhi gayi hai.",
+      "source": "llm",
+      "numeric_check": {
+        "ok": true,
+        "unexpected_numbers": []
+      },
+      "guard": {
+        "verdict": "Safe",
+        "categories": "None",
+        "gliguard_unsafe": 0.0
+      },
+      "commits_money": true,
+      "status": "awaiting_approval"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "APR-001",
+      "case": "01_zenith_text",
+      "action": "confirm_order_and_raise_purchase_orders",
+      "amount_inr": 137200.0,
+      "payee": "CUST-001",
+      "detail": "50 units across 1 lines",
+      "status": "pending_human_approval"
+    }
+  ],
+  "sie_calls": [
+    {
+      "model": "fastino/GLiNER2.5-Decide",
+      "task": "classify (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "task": "generate (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "fastino/gliner2-large-v1",
+      "task": "entities (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "task": "embed (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "task": "rerank (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "task": "embed (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "task": "rerank (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "task": "generate (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "fastino/gliguard-LLMGuardrails-300M",
+      "task": "guard (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3Guard-Gen-4B",
+      "task": "generate (cached)",
+      "credits": 0.0
+    }
+  ],
+  "sie_credits": 0.0
+}

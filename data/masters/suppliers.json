@@ -1,0 +1,144 @@
+[
+  {
+    "id": "SUP-238",
+    "name": "TechMart Peripherals Pvt Ltd",
+    "aliases": [
+      "techmart",
+      "logitech distributor",
+      "keyboard supplier",
+      "tech mart",
+      "टेकमार्ट"
+    ],
+    "gstin": "27AAKCT4821M1ZV",
+    "phone": "+91 98220 40238",
+    "upi": "techmart@hdfcbank",
+    "city": "Pune",
+    "category": "electronics"
+  },
+  {
+    "id": "SUP-117",
+    "name": "Sai Phool Wala Bouquets",
+    "aliases": [
+      "flower wala",
+      "phool wala",
+      "florist",
+      "sai phool wala",
+      "फूल वाला",
+      "bouquet supplier"
+    ],
+    "gstin": "27BKLPS7733Q1Z1",
+    "phone": "+91 98900 11117",
+    "upi": "saiphool@okaxis",
+    "city": "Pune",
+    "category": "flowers"
+  },
+  {
+    "id": "SUP-122",
+    "name": "Greenleaf Florist & Co",
+    "aliases": [
+      "greenleaf",
+      "greenleaf florist"
+    ],
+    "gstin": "27AAFCG9012K1ZG",
+    "phone": "+91 99210 22122",
+    "upi": "greenleaf@ybl",
+    "city": "Pune",
+    "category": "flowers"
+  },
+  {
+    "id": "SUP-310",
+    "name": "Graffiti Walls Decor",
+    "aliases": [
+      "graffiti walls",
+      "wall decor wala",
+      "graffiti wala"
+    ],
+    "gstin": null,
+    "phone": "+91 97650 33310",
+    "upi": "gwalls310@okicici",
+    "city": "Pune",
+    "category": "decor"
+  },
+  {
+    "id": "SUP-311",
+    "name": "Grafitti Wall Art Studio",
+    "aliases": [
+      "grafitti art",
+      "wall art studio",
+      "grafitti wala"
+    ],
+    "gstin": "27AAGFG3301R1Z7",
+    "phone": "+91 97630 44311",
+    "upi": "grafittistudio@paytm",
+    "city": "Pune",
+    "category": "decor"
+  },
+  {
+    "id": "SUP-101",
+    "name": "Royal Packaging Co",
+    "aliases": [
+      "packaging wala",
+      "box supplier",
+      "royal packaging"
+    ],
+    "gstin": "27AABCR5521L1Z9",
+    "phone": "+91 98500 10101",
+    "upi": "royalpack@sbi",
+    "city": "Pimpri",
+    "category": "packaging"
+  },
+  {
+    "id": "SUP-142",
+    "name": "Karachi Dry Fruits & Sweets",
+    "aliases": [
+      "mithai wala",
+      "dry fruit wala",
+      "sweets supplier"
+    ],
+    "gstin": "27AAHFK2287D1ZC",
+    "phone": "+91 98230 14142",
+    "upi": "karachisweets@hdfcbank",
+    "city": "Pune",
+    "category": "food"
+  },
+  {
+    "id": "SUP-150",
+    "name": "Diya & Candle Works",
+    "aliases": [
+      "diya wala",
+      "candle supplier"
+    ],
+    "gstin": "27AAJCD6640B1ZU",
+    "phone": "+91 98810 15150",
+    "upi": "diyacandle@okaxis",
+    "city": "Pune",
+    "category": "decor"
+  },
+  {
+    "id": "SUP-163",
+    "name": "Printwell Cards & Logo Printing",
+    "aliases": [
+      "card printing",
+      "printing wala",
+      "logo card"
+    ],
+    "gstin": "27AAKCP1180G1ZE",
+    "phone": "+91 98600 16163",
+    "upi": "printwell@ybl",
+    "city": "Pune",
+    "category": "printing"
+  },
+  {
+    "id": "SUP-190",
+    "name": "ChocoCraft Foods LLP",
+    "aliases": [
+      "chocolate supplier",
+      "choco wala"
+    ],
+    "gstin": "27AAGFC4402H1ZS",
+    "phone": "+91 98340 19190",
+    "upi": "chococraft@icici",
+    "city": "Mumbai",
+    "category": "food"
+  }
+]

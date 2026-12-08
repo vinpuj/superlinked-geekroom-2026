@@ -1,0 +1,72 @@
+[
+  {
+    "id": "CUST-001",
+    "name": "Zenith Pharma Pvt Ltd",
+    "aliases": [
+      "zenith",
+      "zenith pharma",
+      "ज़ेनिथ फार्मा"
+    ],
+    "phones": [
+      "+91 98200 11111",
+      "+91 98200 11112"
+    ],
+    "city": "Pune",
+    "gstin": "27AAECZ8890N1Z8",
+    "credit_limit": 500000,
+    "outstanding": 120000,
+    "preferred_lang": "hi",
+    "contact": "Rohit"
+  },
+  {
+    "id": "CUST-002",
+    "name": "Aarav Fintech Solutions",
+    "aliases": [
+      "aarav",
+      "aarav fintech"
+    ],
+    "phones": [
+      "+91 98190 22222"
+    ],
+    "city": "Mumbai",
+    "gstin": "27AAGCA1123P1ZN",
+    "credit_limit": 200000,
+    "outstanding": 185000,
+    "preferred_lang": "en",
+    "contact": "Neha"
+  },
+  {
+    "id": "CUST-003",
+    "name": "Kaveri Textiles Ltd",
+    "aliases": [
+      "kaveri",
+      "kaveri textiles"
+    ],
+    "phones": [
+      "+91 99870 33333"
+    ],
+    "city": "Surat",
+    "gstin": "24AAACK4411J1ZW",
+    "credit_limit": 300000,
+    "outstanding": 0,
+    "preferred_lang": "hi",
+    "contact": "Mahesh"
+  },
+  {
+    "id": "CUST-004",
+    "name": "BluePeak Software Pvt Ltd",
+    "aliases": [
+      "bluepeak",
+      "blue peak"
+    ],
+    "phones": [
+      "+91 98450 44444"
+    ],
+    "city": "Bengaluru",
+    "gstin": "29AABCB7712F1ZT",
+    "credit_limit": 400000,
+    "outstanding": 60000,
+    "preferred_lang": "en",
+    "contact": "Anita"
+  }
+]

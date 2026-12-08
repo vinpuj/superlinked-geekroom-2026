@@ -1,0 +1,824 @@
+{
+  "case_id": "06_bank_upi_export",
+  "input": {
+    "file": "06_bank_upi_export.csv",
+    "modality": "csv",
+    "channel": "bank-export",
+    "language": "en",
+    "doc_type": "bank_export",
+    "doc_type_confidence": 1.0,
+    "text": "Date,Narration,Ref No,Debit,Credit\n2026-10-06,UPI/CR/628100123456/ZENITH PHARMA PVT/HDFC,628100123456,,100000.00\n2026-10-08,UPI/DR/628277001122/TECHMART PERIPH/HDFC,628277001122,40000.00,\n2026-10-09,UPI/DR/628288334455/SAI PHOOL WALA/AXIS,628288334455,8000.00,\n2026-10-10,UPI/DR/628299556677/G DECOR PUNE/ICICI,628299556677,4800.00,\n2026-10-10,UPI/CR/628100998877/BLUEPEAK SOFTWARE/ICICI,628100998877,,60000.00\n2026-10-11,NEFT/CR/N284100123/KAVERI TEXTILES/SBI,N284100123,,150000.00\n",
+    "notes": []
+  },
+  "rows": [
+    {
+      "date": "2026-10-06",
+      "narration": "UPI/CR/628100123456/ZENITH PHARMA PVT/HDFC",
+      "ref": "628100123456",
+      "direction": "credit",
+      "amount": 100000.0,
+      "counterparty_text": "ZENITH PHARMA PVT",
+      "match": {
+        "query": "ZENITH PHARMA PVT",
+        "store": "customer",
+        "status": "matched",
+        "reason": "confident",
+        "message": "CUST-001 (99% confidence)",
+        "best": {
+          "id": "CUST-001",
+          "name": "Zenith Pharma Pvt Ltd",
+          "confidence": 0.987,
+          "evidence": {
+            "dense": 0.632,
+            "sparse": 1.0,
+            "lexical": 0.75,
+            "hybrid": 0.741,
+            "rerank": 0.987
+          }
+        },
+        "candidates": [
+          {
+            "id": "CUST-001",
+            "name": "Zenith Pharma Pvt Ltd",
+            "confidence": 0.987,
+            "evidence": {
+              "dense": 0.632,
+              "sparse": 1.0,
+              "lexical": 0.75,
+              "hybrid": 0.741,
+              "rerank": 0.987
+            }
+          },
+          {
+            "id": "CUST-004",
+            "name": "BluePeak Software Pvt Ltd",
+            "confidence": 0.0,
+            "evidence": {
+              "dense": 0.373,
+              "sparse": 0.188,
+              "lexical": 0.07,
+              "hybrid": 0.245,
+              "rerank": 0.0
+            }
+          },
+          {
+            "id": "CUST-003",
+            "name": "Kaveri Textiles Ltd",
+            "confidence": 0.0,
+            "evidence": {
+              "dense": 0.298,
+              "sparse": 0.0,
+              "lexical": 0.0,
+              "hybrid": 0.149,
+              "rerank": 0.0
+            }
+          }
+        ]
+      },
+      "action": "receipt from Zenith Pharma Pvt Ltd"
+    },
+    {
+      "date": "2026-10-08",
+      "narration": "UPI/DR/628277001122/TECHMART PERIPH/HDFC",
+      "ref": "628277001122",
+      "direction": "debit",
+      "amount": 40000.0,
+      "counterparty_text": "TECHMART PERIPH",
+      "match": {
+        "query": "TECHMART PERIPH",
+        "store": "supplier",
+        "status": "matched",
+        "reason": "confident",
+        "message": "SUP-238 (96% confidence)",
+        "best": {
+          "id": "SUP-238",
+          "name": "TechMart Peripherals Pvt Ltd",
+          "confidence": 0.96,
+          "evidence": {
+            "dense": 0.523,
+            "sparse": 0.0,
+            "lexical": 0.5,
+            "hybrid": 0.412,
+            "rerank": 0.998
+          }
+        },
+        "candidates": [
+          {
+            "id": "SUP-238",
+            "name": "TechMart Peripherals Pvt Ltd",
+            "confidence": 0.96,
+            "evidence": {
+              "dense": 0.523,
+              "sparse": 0.0,
+              "lexical": 0.5,
+              "hybrid": 0.412,
+              "rerank": 0.998
+            }
+          },
+          {
+            "id": "SUP-117",
+            "name": "Sai Phool Wala Bouquets",
+            "confidence": 0.0,
+            "evidence": {
+              "dense": 0.21,
+              "sparse": 1.0,
+              "lexical": 0.0,
+              "hybrid": 0.305,
+              "rerank": 0.0
+            }
+          },
+          {
+            "id": "SUP-311",
+            "name": "Grafitti Wall Art Studio",
+            "confidence": 0.0,
+            "evidence": {
+              "dense": 0.287,
+              "sparse": 0.0,
+              "lexical": 0.069,
+              "hybrid": 0.164,
+              "rerank": 0.0
+            }
+          }
+        ]
+      },
+      "action": "payment to TechMart Peripherals Pvt Ltd recorded"
+    },
+    {
+      "date": "2026-10-09",
+      "narration": "UPI/DR/628288334455/SAI PHOOL WALA/AXIS",
+      "ref": "628288334455",
+      "direction": "debit",
+      "amount": 8000.0,
+      "counterparty_text": "SAI PHOOL WALA",
+      "match": {
+        "query": "SAI PHOOL WALA",
+        "store": "supplier",
+        "status": "matched",
+        "reason": "confident",
+        "message": "SUP-117 (100% confidence)",
+        "best": {
+          "id": "SUP-117",
+          "name": "Sai Phool Wala Bouquets",
+          "confidence": 0.998,
+          "evidence": {
+            "dense": 0.502,
+            "sparse": 0.0,
+            "lexical": 1.0,
+            "hybrid": 0.551,
+            "rerank": 0.998
+          }
+        },
+        "candidates": [
+          {
+            "id": "SUP-117",
+            "name": "Sai Phool Wala Bouquets",
+            "confidence": 0.998,
+            "evidence": {
+              "dense": 0.502,
+              "sparse": 0.0,
+              "lexical": 1.0,
+              "hybrid": 0.551,
+              "rerank": 0.998
+            }
+          },
+          {
+            "id": "SUP-310",
+            "name": "Graffiti Walls Decor",
+            "confidence": 0.003,
+            "evidence": {
+              "dense": 0.339,
+              "sparse": 0.0,
+              "lexical": 0.192,
+              "hybrid": 0.227,
+              "rerank": 0.011
+            }
+          },
+          {
+            "id": "SUP-142",
+            "name": "Karachi Dry Fruits & Sweets",
+            "confidence": 0.001,
+            "evidence": {
+              "dense": 0.332,
+              "sparse": 0.0,
+              "lexical": 0.261,
+              "hybrid": 0.244,
+              "rerank": 0.003
+            }
+          }
+        ]
+      },
+      "action": "payment to Sai Phool Wala Bouquets recorded"
+    },
+    {
+      "date": "2026-10-10",
+      "narration": "UPI/DR/628299556677/G DECOR PUNE/ICICI",
+      "ref": "628299556677",
+      "direction": "debit",
+      "amount": 4800.0,
+      "counterparty_text": "G DECOR PUNE",
+      "match": {
+        "query": "G DECOR PUNE",
+        "store": "supplier",
+        "status": "no_confident_match",
+        "reason": "ambiguous",
+        "message": "No confident match found (ambiguous between SUP-310 Graffiti Walls Decor vs SUP-311 Grafitti Wall Art Studio)",
+        "best": null,
+        "candidates": [
+          {
+            "id": "SUP-310",
+            "name": "Graffiti Walls Decor",
+            "confidence": 0.394,
+            "evidence": {
+              "dense": 0.421,
+              "sparse": 0.0,
+              "lexical": 0.208,
+              "hybrid": 0.273,
+              "rerank": 0.954
+            }
+          },
+          {
+            "id": "SUP-311",
+            "name": "Grafitti Wall Art Studio",
+            "confidence": 0.198,
+            "evidence": {
+              "dense": 0.402,
+              "sparse": 0.0,
+              "lexical": 0.037,
+              "hybrid": 0.212,
+              "rerank": 0.953
+            }
+          },
+          {
+            "id": "SUP-150",
+            "name": "Diya & Candle Works",
+            "confidence": 0.128,
+            "evidence": {
+              "dense": 0.386,
+              "sparse": 0.0,
+              "lexical": 0.0,
+              "hybrid": 0.193,
+              "rerank": 0.762
+            }
+          }
+        ]
+      },
+      "action": "review REV-004"
+    },
+    {
+      "date": "2026-10-10",
+      "narration": "UPI/CR/628100998877/BLUEPEAK SOFTWARE/ICICI",
+      "ref": "628100998877",
+      "direction": "credit",
+      "amount": 60000.0,
+      "counterparty_text": "BLUEPEAK SOFTWARE",
+      "match": {
+        "query": "BLUEPEAK SOFTWARE",
+        "store": "customer",
+        "status": "matched",
+        "reason": "confident",
+        "message": "CUST-004 (100% confidence)",
+        "best": {
+          "id": "CUST-004",
+          "name": "BluePeak Software Pvt Ltd",
+          "confidence": 0.996,
+          "evidence": {
+            "dense": 0.621,
+            "sparse": 0.0,
+            "lexical": 0.643,
+            "hybrid": 0.504,
+            "rerank": 0.996
+          }
+        },
+        "candidates": [
+          {
+            "id": "CUST-004",
+            "name": "BluePeak Software Pvt Ltd",
+            "confidence": 0.996,
+            "evidence": {
+              "dense": 0.621,
+              "sparse": 0.0,
+              "lexical": 0.643,
+              "hybrid": 0.504,
+              "rerank": 0.996
+            }
+          },
+          {
+            "id": "CUST-001",
+            "name": "Zenith Pharma Pvt Ltd",
+            "confidence": 0.0,
+            "evidence": {
+              "dense": 0.326,
+              "sparse": 1.0,
+              "lexical": 0.0,
+              "hybrid": 0.363,
+              "rerank": 0.0
+            }
+          },
+          {
+            "id": "CUST-002",
+            "name": "Aarav Fintech Solutions",
+            "confidence": 0.0,
+            "evidence": {
+              "dense": 0.339,
+              "sparse": 0.0,
+              "lexical": 0.023,
+              "hybrid": 0.176,
+              "rerank": 0.0
+            }
+          }
+        ]
+      },
+      "action": "receipt from BluePeak Software Pvt Ltd"
+    },
+    {
+      "date": "2026-10-11",
+      "narration": "NEFT/CR/N284100123/KAVERI TEXTILES/SBI",
+      "ref": "N284100123",
+      "direction": "credit",
+      "amount": 150000.0,
+      "counterparty_text": "KAVERI TEXTILES",
+      "match": {
+        "query": "KAVERI TEXTILES",
+        "store": "customer",
+        "status": "matched",
+        "reason": "confident",
+        "message": "CUST-003 (100% confidence)",
+        "best": {
+          "id": "CUST-003",
+          "name": "Kaveri Textiles Ltd",
+          "confidence": 0.995,
+          "evidence": {
+            "dense": 0.549,
+            "sparse": 0.0,
+            "lexical": 1.0,
+            "hybrid": 0.574,
+            "rerank": 0.995
+          }
+        },
+        "candidates": [
+          {
+            "id": "CUST-003",
+            "name": "Kaveri Textiles Ltd",
+            "confidence": 0.995,
+            "evidence": {
+              "dense": 0.549,
+              "sparse": 0.0,
+              "lexical": 1.0,
+              "hybrid": 0.574,
+              "rerank": 0.995
+            }
+          },
+          {
+            "id": "CUST-004",
+            "name": "BluePeak Software Pvt Ltd",
+            "confidence": 0.001,
+            "evidence": {
+              "dense": 0.309,
+              "sparse": 0.0,
+              "lexical": 0.0,
+              "hybrid": 0.154,
+              "rerank": 0.002
+            }
+          },
+          {
+            "id": "CUST-001",
+            "name": "Zenith Pharma Pvt Ltd",
+            "confidence": 0.0,
+            "evidence": {
+              "dense": 0.326,
+              "sparse": 1.0,
+              "lexical": 0.0,
+              "hybrid": 0.363,
+              "rerank": 0.0
+            }
+          }
+        ]
+      },
+      "action": "receipt from Kaveri Textiles Ltd; allocate against open order only after a person confirms"
+    }
+  ],
+  "matches": [
+    {
+      "role": "bank_counterparty",
+      "reference": "ZENITH PHARMA PVT",
+      "query": "ZENITH PHARMA PVT",
+      "store": "customer",
+      "status": "matched",
+      "reason": "confident",
+      "message": "CUST-001 (99% confidence)",
+      "best": {
+        "id": "CUST-001",
+        "name": "Zenith Pharma Pvt Ltd",
+        "confidence": 0.987,
+        "evidence": {
+          "dense": 0.632,
+          "sparse": 1.0,
+          "lexical": 0.75,
+          "hybrid": 0.741,
+          "rerank": 0.987
+        }
+      },
+      "candidates": [
+        {
+          "id": "CUST-001",
+          "name": "Zenith Pharma Pvt Ltd",
+          "confidence": 0.987,
+          "evidence": {
+            "dense": 0.632,
+            "sparse": 1.0,
+            "lexical": 0.75,
+            "hybrid": 0.741,
+            "rerank": 0.987
+          }
+        },
+        {
+          "id": "CUST-004",
+          "name": "BluePeak Software Pvt Ltd",
+          "confidence": 0.0,
+          "evidence": {
+            "dense": 0.373,
+            "sparse": 0.188,
+            "lexical": 0.07,
+            "hybrid": 0.245,
+            "rerank": 0.0
+          }
+        },
+        {
+          "id": "CUST-003",
+          "name": "Kaveri Textiles Ltd",
+          "confidence": 0.0,
+          "evidence": {
+            "dense": 0.298,
+            "sparse": 0.0,
+            "lexical": 0.0,
+            "hybrid": 0.149,
+            "rerank": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "role": "bank_counterparty",
+      "reference": "TECHMART PERIPH",
+      "query": "TECHMART PERIPH",
+      "store": "supplier",
+      "status": "matched",
+      "reason": "confident",
+      "message": "SUP-238 (96% confidence)",
+      "best": {
+        "id": "SUP-238",
+        "name": "TechMart Peripherals Pvt Ltd",
+        "confidence": 0.96,
+        "evidence": {
+          "dense": 0.523,
+          "sparse": 0.0,
+          "lexical": 0.5,
+          "hybrid": 0.412,
+          "rerank": 0.998
+        }
+      },
+      "candidates": [
+        {
+          "id": "SUP-238",
+          "name": "TechMart Peripherals Pvt Ltd",
+          "confidence": 0.96,
+          "evidence": {
+            "dense": 0.523,
+            "sparse": 0.0,
+            "lexical": 0.5,
+            "hybrid": 0.412,
+            "rerank": 0.998
+          }
+        },
+        {
+          "id": "SUP-117",
+          "name": "Sai Phool Wala Bouquets",
+          "confidence": 0.0,
+          "evidence": {
+            "dense": 0.21,
+            "sparse": 1.0,
+            "lexical": 0.0,
+            "hybrid": 0.305,
+            "rerank": 0.0
+          }
+        },
+        {
+          "id": "SUP-311",
+          "name": "Grafitti Wall Art Studio",
+          "confidence": 0.0,
+          "evidence": {
+            "dense": 0.287,
+            "sparse": 0.0,
+            "lexical": 0.069,
+            "hybrid": 0.164,
+            "rerank": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "role": "bank_counterparty",
+      "reference": "SAI PHOOL WALA",
+      "query": "SAI PHOOL WALA",
+      "store": "supplier",
+      "status": "matched",
+      "reason": "confident",
+      "message": "SUP-117 (100% confidence)",
+      "best": {
+        "id": "SUP-117",
+        "name": "Sai Phool Wala Bouquets",
+        "confidence": 0.998,
+        "evidence": {
+          "dense": 0.502,
+          "sparse": 0.0,
+          "lexical": 1.0,
+          "hybrid": 0.551,
+          "rerank": 0.998
+        }
+      },
+      "candidates": [
+        {
+          "id": "SUP-117",
+          "name": "Sai Phool Wala Bouquets",
+          "confidence": 0.998,
+          "evidence": {
+            "dense": 0.502,
+            "sparse": 0.0,
+            "lexical": 1.0,
+            "hybrid": 0.551,
+            "rerank": 0.998
+          }
+        },
+        {
+          "id": "SUP-310",
+          "name": "Graffiti Walls Decor",
+          "confidence": 0.003,
+          "evidence": {
+            "dense": 0.339,
+            "sparse": 0.0,
+            "lexical": 0.192,
+            "hybrid": 0.227,
+            "rerank": 0.011
+          }
+        },
+        {
+          "id": "SUP-142",
+          "name": "Karachi Dry Fruits & Sweets",
+          "confidence": 0.001,
+          "evidence": {
+            "dense": 0.332,
+            "sparse": 0.0,
+            "lexical": 0.261,
+            "hybrid": 0.244,
+            "rerank": 0.003
+          }
+        }
+      ]
+    },
+    {
+      "role": "bank_counterparty",
+      "reference": "G DECOR PUNE",
+      "query": "G DECOR PUNE",
+      "store": "supplier",
+      "status": "no_confident_match",
+      "reason": "ambiguous",
+      "message": "No confident match found (ambiguous between SUP-310 Graffiti Walls Decor vs SUP-311 Grafitti Wall Art Studio)",
+      "best": null,
+      "candidates": [
+        {
+          "id": "SUP-310",
+          "name": "Graffiti Walls Decor",
+          "confidence": 0.394,
+          "evidence": {
+            "dense": 0.421,
+            "sparse": 0.0,
+            "lexical": 0.208,
+            "hybrid": 0.273,
+            "rerank": 0.954
+          }
+        },
+        {
+          "id": "SUP-311",
+          "name": "Grafitti Wall Art Studio",
+          "confidence": 0.198,
+          "evidence": {
+            "dense": 0.402,
+            "sparse": 0.0,
+            "lexical": 0.037,
+            "hybrid": 0.212,
+            "rerank": 0.953
+          }
+        },
+        {
+          "id": "SUP-150",
+          "name": "Diya & Candle Works",
+          "confidence": 0.128,
+          "evidence": {
+            "dense": 0.386,
+            "sparse": 0.0,
+            "lexical": 0.0,
+            "hybrid": 0.193,
+            "rerank": 0.762
+          }
+        }
+      ]
+    },
+    {
+      "role": "bank_counterparty",
+      "reference": "BLUEPEAK SOFTWARE",
+      "query": "BLUEPEAK SOFTWARE",
+      "store": "customer",
+      "status": "matched",
+      "reason": "confident",
+      "message": "CUST-004 (100% confidence)",
+      "best": {
+        "id": "CUST-004",
+        "name": "BluePeak Software Pvt Ltd",
+        "confidence": 0.996,
+        "evidence": {
+          "dense": 0.621,
+          "sparse": 0.0,
+          "lexical": 0.643,
+          "hybrid": 0.504,
+          "rerank": 0.996
+        }
+      },
+      "candidates": [
+        {
+          "id": "CUST-004",
+          "name": "BluePeak Software Pvt Ltd",
+          "confidence": 0.996,
+          "evidence": {
+            "dense": 0.621,
+            "sparse": 0.0,
+            "lexical": 0.643,
+            "hybrid": 0.504,
+            "rerank": 0.996
+          }
+        },
+        {
+          "id": "CUST-001",
+          "name": "Zenith Pharma Pvt Ltd",
+          "confidence": 0.0,
+          "evidence": {
+            "dense": 0.326,
+            "sparse": 1.0,
+            "lexical": 0.0,
+            "hybrid": 0.363,
+            "rerank": 0.0
+          }
+        },
+        {
+          "id": "CUST-002",
+          "name": "Aarav Fintech Solutions",
+          "confidence": 0.0,
+          "evidence": {
+            "dense": 0.339,
+            "sparse": 0.0,
+            "lexical": 0.023,
+            "hybrid": 0.176,
+            "rerank": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "role": "bank_counterparty",
+      "reference": "KAVERI TEXTILES",
+      "query": "KAVERI TEXTILES",
+      "store": "customer",
+      "status": "matched",
+      "reason": "confident",
+      "message": "CUST-003 (100% confidence)",
+      "best": {
+        "id": "CUST-003",
+        "name": "Kaveri Textiles Ltd",
+        "confidence": 0.995,
+        "evidence": {
+          "dense": 0.549,
+          "sparse": 0.0,
+          "lexical": 1.0,
+          "hybrid": 0.574,
+          "rerank": 0.995
+        }
+      },
+      "candidates": [
+        {
+          "id": "CUST-003",
+          "name": "Kaveri Textiles Ltd",
+          "confidence": 0.995,
+          "evidence": {
+            "dense": 0.549,
+            "sparse": 0.0,
+            "lexical": 1.0,
+            "hybrid": 0.574,
+            "rerank": 0.995
+          }
+        },
+        {
+          "id": "CUST-004",
+          "name": "BluePeak Software Pvt Ltd",
+          "confidence": 0.001,
+          "evidence": {
+            "dense": 0.309,
+            "sparse": 0.0,
+            "lexical": 0.0,
+            "hybrid": 0.154,
+            "rerank": 0.002
+          }
+        },
+        {
+          "id": "CUST-001",
+          "name": "Zenith Pharma Pvt Ltd",
+          "confidence": 0.0,
+          "evidence": {
+            "dense": 0.326,
+            "sparse": 1.0,
+            "lexical": 0.0,
+            "hybrid": 0.363,
+            "rerank": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R-LEDGER",
+      "outcome": "ask",
+      "detail": "5/6 rows matched to a known party; 1 sent to review."
+    }
+  ],
+  "decision": {
+    "status": "needs_review",
+    "reasons": [
+      "No confident match found (ambiguous between SUP-310 Graffiti Walls Decor vs SUP-311 Grafitti Wall Art Studio)"
+    ],
+    "summary": "Reconciled 6 bank rows; 1 could not be matched confidently and were not guessed."
+  },
+  "messages": [],
+  "approvals": [],
+  "sie_calls": [
+    {
+      "model": "BAAI/bge-m3",
+      "task": "embed (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "task": "rerank (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "task": "embed (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "task": "rerank (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "task": "embed (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "task": "rerank (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "task": "embed (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "task": "rerank (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "task": "embed (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "task": "rerank (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "task": "embed (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "task": "rerank (cached)",
+      "credits": 0.0
+    }
+  ],
+  "sie_credits": 0.0
+}

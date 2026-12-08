@@ -1,0 +1,335 @@
+{
+  "case_id": "03_techmart_gst_invoice",
+  "input": {
+    "file": "03_techmart_gst_invoice.pdf",
+    "modality": "pdf",
+    "channel": "email-pdf",
+    "language": "en",
+    "doc_type": "supplier_invoice",
+    "doc_type_confidence": 0.894,
+    "text": "## TAX INVOICE\n\nTechMart Peripherals Pvt Ltd Plot 14, Hinjewadi Phase 2, Pune 411057\n\nGSTIN: 27AAKCT4821M1ZV   |   State: 27 Maharashtra\n\nPhone: +91 98220 40238   UPI: techmart@hdfcbank\n\n## Bill To / Ship To:\n\nSankalp Gifting Co Pvt Ltd Baner Road, Pune 411045\n\nGSTIN: 27AAKCS5560E1Z7\n\nAttn: Receiving, Sankalp Gifting warehouse\n\n|   # | Item Code   | Description                     |      HSN |   Qty | Rate    | Taxable     |   GST% |   GST Amt |\n|-----|-------------|---------------------------------|----------|-------|---------|-------------|--------|-----------|\n|   1 | LGT-K380-GR | Logitech K380 Wireless Keyboard | 84716060 |    20 | 3495.00 | 69900.00    |     18 |  12582.00 |\n|     |             |                                 |          |       | Taxable | value       |        | 69,900.00 |\n|     |             |                                 |          |       | CGST    | 9%          |        |  6,291.00 |\n|     |             |                                 |          |       | SGST    |             |        |  6,291.00 |\n|     |             |                                 |          |       | Grand   | Total (INR) |        | 82,482.00 |\n\nPayment terms: 15 days. Advance received: INR 40,000 via UPI, ref 628277001122.\n\nBank: HDFC Bank A/C 50200012345678 IFSC HDFC0000123. This is a computer generated invoice.\n\nInvoice No: TM/26-27/0412\n\nInvoice Date: 09/10/2026\n\nPO Ref: PO-7741\n\nDelivery Date: 14/10/2026",
+    "notes": []
+  },
+  "extraction": {
+    "invoice_number": "TM/26-27/0412",
+    "invoice_date": "2026-10-09",
+    "supplier_name": "TechMart Peripherals Pvt Ltd",
+    "supplier_gstin": "27AAKCT4821M1ZV",
+    "supplier_phone": "+91 98220 40238",
+    "supplier_upi": "techmart@hdfcbank",
+    "recipient_name": "Sankalp Gifting Co Pvt Ltd",
+    "recipient_gstin": "27AAKCS5560E1Z7",
+    "po_reference": "PO-7741",
+    "items": [
+      {
+        "item_code": "LGT-K380-GR",
+        "description": "Logitech K380 Wireless Keyboard",
+        "hsn": "84716060",
+        "qty": 20,
+        "unit_price": 3495.0,
+        "amount": 69900.0,
+        "gst_rate_pct": 18,
+        "confidence": 0.88
+      }
+    ],
+    "subtotal": 69900.0,
+    "gst_total": 12582.0,
+    "grand_total": 82482.0,
+    "payment_reference": "628277001122",
+    "advance_paid": 40000,
+    "delivery_date": "2026-10-14",
+    "checks": {
+      "lines_sum_to_subtotal": true,
+      "subtotal_plus_gst_equals_total": true
+    },
+    "_fields": {
+      "invoice_number": {
+        "value": "TM/26-27/0412",
+        "confidence": 1.0,
+        "support": "span-model"
+      },
+      "invoice_date": {
+        "value": "2026-10-09",
+        "confidence": 0.85,
+        "support": "normalised"
+      },
+      "supplier_name": {
+        "value": "TechMart Peripherals Pvt Ltd",
+        "confidence": 0.97,
+        "support": "span-model"
+      },
+      "supplier_gstin": {
+        "value": "27AAKCT4821M1ZV",
+        "confidence": 0.99,
+        "support": "checksum-valid"
+      },
+      "supplier_phone": {
+        "value": "+91 98220 40238",
+        "confidence": 1.0,
+        "support": "span-model"
+      },
+      "supplier_upi": {
+        "value": "techmart@hdfcbank",
+        "confidence": 0.88,
+        "support": "substring"
+      },
+      "recipient_name": {
+        "value": "Sankalp Gifting Co Pvt Ltd",
+        "confidence": 0.94,
+        "support": "span-model"
+      },
+      "recipient_gstin": {
+        "value": "27AAKCS5560E1Z7",
+        "confidence": 0.99,
+        "support": "span-model"
+      },
+      "po_reference": {
+        "value": "PO-7741",
+        "confidence": 1.0,
+        "support": "span-model"
+      },
+      "subtotal": {
+        "value": 69900.0,
+        "confidence": 0.95,
+        "support": "span-model"
+      },
+      "gst_total": {
+        "value": 12582.0,
+        "confidence": 0.95,
+        "support": "span-model"
+      },
+      "grand_total": {
+        "value": 82482.0,
+        "confidence": 0.98,
+        "support": "span-model"
+      },
+      "payment_reference": {
+        "value": "628277001122",
+        "confidence": 0.61,
+        "support": "span-model"
+      },
+      "advance_paid": {
+        "value": 40000,
+        "confidence": 0.84,
+        "support": "span-model"
+      },
+      "delivery_date": {
+        "value": "2026-10-14",
+        "confidence": 0.85,
+        "support": "normalised"
+      }
+    }
+  },
+  "items": [
+    {
+      "description": "LGT-K380-GR Logitech K380 Wireless Keyboard",
+      "sku": "GFT-2001",
+      "match_confidence": 1.0,
+      "qty": 20,
+      "unit_price": 3495.0,
+      "amount": 69900.0,
+      "kind": "item"
+    }
+  ],
+  "matches": [
+    {
+      "role": "supplier",
+      "reference": "TechMart Peripherals Pvt Ltd",
+      "query": "TechMart Peripherals Pvt Ltd 27AAKCT4821M1ZV +91 98220 40238 techmart@hdfcbank",
+      "store": "supplier",
+      "status": "matched",
+      "reason": "exact_key",
+      "message": "SUP-238 (99% confidence, exact identifier)",
+      "best": {
+        "id": "SUP-238",
+        "name": "TechMart Peripherals Pvt Ltd",
+        "confidence": 0.99,
+        "evidence": {
+          "exact_key": 1.0
+        }
+      },
+      "candidates": [
+        {
+          "id": "SUP-238",
+          "name": "TechMart Peripherals Pvt Ltd",
+          "confidence": 0.99,
+          "evidence": {
+            "exact_key": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "role": "product",
+      "reference": "LGT-K380-GR Logitech K380 Wireless Keyboard",
+      "query": "LGT-K380-GR Logitech K380 Wireless Keyboard",
+      "store": "product",
+      "status": "matched",
+      "reason": "confident",
+      "message": "GFT-2001 (100% confidence)",
+      "best": {
+        "id": "GFT-2001",
+        "name": "Logitech K380 Wireless Keyboard",
+        "confidence": 1.0,
+        "evidence": {
+          "dense": 0.816,
+          "sparse": 1.0,
+          "lexical": 0.805,
+          "hybrid": 0.85,
+          "rerank": 1.0
+        }
+      },
+      "candidates": [
+        {
+          "id": "GFT-2001",
+          "name": "Logitech K380 Wireless Keyboard",
+          "confidence": 1.0,
+          "evidence": {
+            "dense": 0.816,
+            "sparse": 1.0,
+            "lexical": 0.805,
+            "hybrid": 0.85,
+            "rerank": 1.0
+          }
+        },
+        {
+          "id": "GFT-2003",
+          "name": "Logitech M331 Silent Mouse",
+          "confidence": 0.01,
+          "evidence": {
+            "dense": 0.573,
+            "sparse": 0.175,
+            "lexical": 0.188,
+            "hybrid": 0.378,
+            "rerank": 0.033
+          }
+        },
+        {
+          "id": "GFT-5001",
+          "name": "Custom Logo Greeting Card",
+          "confidence": 0.0,
+          "evidence": {
+            "dense": 0.428,
+            "sparse": 0.0,
+            "lexical": 0.13,
+            "hybrid": 0.253,
+            "rerank": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R-GSTIN",
+      "outcome": "pass",
+      "detail": "GSTIN 27AAKCT4821M1ZV valid (checksum) and matches the supplier master."
+    },
+    {
+      "id": "R-MATH",
+      "outcome": "pass",
+      "detail": "Line amounts and totals reconcile."
+    },
+    {
+      "id": "R-3WAY",
+      "outcome": "pass",
+      "detail": "Matches PO-7741 on item, quantity and rate (tolerance 2.0%)."
+    },
+    {
+      "id": "R-ADVANCE",
+      "outcome": "pass",
+      "detail": "Advance ₹40,000 verified in ledger (ref 628277001122)."
+    }
+  ],
+  "money": {
+    "grand_total": 82482.0,
+    "paid_per_ledger": 40000.0,
+    "payable": 42482.0
+  },
+  "decision": {
+    "status": "ready_for_approval",
+    "reasons": [
+      "All checks passed."
+    ],
+    "summary": "Bill TM/26-27/0412 from TechMart Peripherals Pvt Ltd matches its PO. ₹42,482 payable; payout waits for a person."
+  },
+  "approvals": [
+    {
+      "id": "APR-002",
+      "case": "03_techmart_gst_invoice",
+      "action": "pay_supplier_via_upi",
+      "amount_inr": 42482.0,
+      "payee": "SUP-238",
+      "detail": "bill TM/26-27/0412 to techmart@hdfcbank",
+      "status": "pending_human_approval"
+    }
+  ],
+  "messages": [
+    {
+      "to": "supplier:SUP-238",
+      "language": "en",
+      "kind": "supplier_ack",
+      "text": "Hi, this is from the ops desk. We have received your invoice TM/26-27/0412 for ₹42,482. Please confirm that we can proceed with the payment processing. Thanks.",
+      "source": "llm",
+      "numeric_check": {
+        "ok": true,
+        "unexpected_numbers": []
+      },
+      "guard": {
+        "verdict": "Safe",
+        "categories": "None",
+        "gliguard_unsafe": 0.0
+      },
+      "commits_money": true,
+      "status": "awaiting_approval"
+    }
+  ],
+  "sie_calls": [
+    {
+      "model": "docling",
+      "task": "doc_to_markdown (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "fastino/GLiNER2.5-Decide",
+      "task": "classify (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "task": "generate (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "fastino/gliner2-large-v1",
+      "task": "entities (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "task": "embed (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "task": "rerank (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "task": "generate (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "fastino/gliguard-LLMGuardrails-300M",
+      "task": "guard (cached)",
+      "credits": 0.0
+    },
+    {
+      "model": "Qwen/Qwen3Guard-Gen-4B",
+      "task": "generate (cached)",
+      "credits": 0.0
+    }
+  ],
+  "sie_credits": 0.0
+}

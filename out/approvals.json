@@ -1,0 +1,29 @@
+[
+  {
+    "id": "APR-001",
+    "case": "01_zenith_text",
+    "action": "confirm_order_and_raise_purchase_orders",
+    "amount_inr": 137200.0,
+    "payee": "CUST-001",
+    "detail": "50 units across 1 lines",
+    "status": "pending_human_approval"
+  },
+  {
+    "id": "APR-002",
+    "case": "03_techmart_gst_invoice",
+    "action": "pay_supplier_via_upi",
+    "amount_inr": 42482.0,
+    "payee": "SUP-238",
+    "detail": "bill TM/26-27/0412 to techmart@hdfcbank",
+    "status": "pending_human_approval"
+  },
+  {
+    "id": "APR-003",
+    "case": "04_flower_wala_bill",
+    "action": "pay_supplier_via_upi",
+    "amount_inr": 12750.0,
+    "payee": "SUP-117",
+    "detail": "bill 0087 to saiphool@okaxis",
+    "status": "pending_human_approval"
+  }
+]

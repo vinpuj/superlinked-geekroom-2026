@@ -1,0 +1,889 @@
+{
+  "stats": {
+    "answerable": 70,
+    "correct": 69,
+    "wrong": 0,
+    "abstained_answerable": 1,
+    "unanswerable": 16,
+    "correct_abstain": 16,
+    "false_accept": 0,
+    "base_correct": 69,
+    "base_false_accept": 16
+  },
+  "rows": [
+    {
+      "query": "Premium Diwali Box",
+      "store": "product",
+      "expected": "GFT-1001",
+      "predicted": "GFT-1001",
+      "confidence": 0.914,
+      "status": "matched",
+      "baseline": "GFT-1001",
+      "ok": true
+    },
+    {
+      "query": "premium diwali gift box",
+      "store": "product",
+      "expected": "GFT-1001",
+      "predicted": "GFT-1001",
+      "confidence": 0.896,
+      "status": "matched",
+      "baseline": "GFT-1001",
+      "ok": true
+    },
+    {
+      "query": "प्रीमियम दिवाली बॉक्स",
+      "store": "product",
+      "expected": "GFT-1001",
+      "predicted": "GFT-1001",
+      "confidence": 0.944,
+      "status": "matched",
+      "baseline": "GFT-1001",
+      "ok": true
+    },
+    {
+      "query": "premium wala diwali box",
+      "store": "product",
+      "expected": "GFT-1001",
+      "predicted": "GFT-1001",
+      "confidence": 0.84,
+      "status": "matched",
+      "baseline": "GFT-1001",
+      "ok": true
+    },
+    {
+      "query": "Classic Diwali Box",
+      "store": "product",
+      "expected": "GFT-1002",
+      "predicted": "GFT-1002",
+      "confidence": 0.904,
+      "status": "matched",
+      "baseline": "GFT-1002",
+      "ok": true
+    },
+    {
+      "query": "classic box",
+      "store": "product",
+      "expected": "GFT-1002",
+      "predicted": "GFT-1002",
+      "confidence": 0.973,
+      "status": "matched",
+      "baseline": "GFT-1002",
+      "ok": true
+    },
+    {
+      "query": "क्लासिक दिवाली बॉक्स",
+      "store": "product",
+      "expected": "GFT-1002",
+      "predicted": "GFT-1002",
+      "confidence": 0.925,
+      "status": "matched",
+      "baseline": "GFT-1002",
+      "ok": true
+    },
+    {
+      "query": "Royal Diwali Hamper",
+      "store": "product",
+      "expected": "GFT-1003",
+      "predicted": "GFT-1003",
+      "confidence": 0.981,
+      "status": "matched",
+      "baseline": "GFT-1003",
+      "ok": true
+    },
+    {
+      "query": "shahi hamper",
+      "store": "product",
+      "expected": "GFT-1003",
+      "predicted": "GFT-1003",
+      "confidence": 0.997,
+      "status": "matched",
+      "baseline": "GFT-1003",
+      "ok": true
+    },
+    {
+      "query": "royal box",
+      "store": "product",
+      "expected": "GFT-1003",
+      "predicted": "GFT-1003",
+      "confidence": 0.903,
+      "status": "matched",
+      "baseline": "GFT-1003",
+      "ok": true
+    },
+    {
+      "query": "mithai box",
+      "store": "product",
+      "expected": "GFT-1004",
+      "predicted": "GFT-1004",
+      "confidence": 0.941,
+      "status": "matched",
+      "baseline": "GFT-1004",
+      "ok": true
+    },
+    {
+      "query": "मिठाई डिलाइट बॉक्स",
+      "store": "product",
+      "expected": "GFT-1004",
+      "predicted": "GFT-1004",
+      "confidence": 0.97,
+      "status": "matched",
+      "baseline": "GFT-1004",
+      "ok": true
+    },
+    {
+      "query": "dry fruit box 500g",
+      "store": "product",
+      "expected": "GFT-1005",
+      "predicted": "GFT-1005",
+      "confidence": 0.951,
+      "status": "matched",
+      "baseline": "GFT-1005",
+      "ok": true
+    },
+    {
+      "query": "मेवा बॉक्स",
+      "store": "product",
+      "expected": "GFT-1005",
+      "predicted": "GFT-1005",
+      "confidence": 0.898,
+      "status": "matched",
+      "baseline": "GFT-1005",
+      "ok": true
+    },
+    {
+      "query": "chocolate truffle box",
+      "store": "product",
+      "expected": "GFT-1006",
+      "predicted": "GFT-1006",
+      "confidence": 0.984,
+      "status": "matched",
+      "baseline": "GFT-1006",
+      "ok": true
+    },
+    {
+      "query": "choco box",
+      "store": "product",
+      "expected": "GFT-1006",
+      "predicted": "GFT-1006",
+      "confidence": 0.973,
+      "status": "matched",
+      "baseline": "GFT-1006",
+      "ok": true
+    },
+    {
+      "query": "diya set of 6",
+      "store": "product",
+      "expected": "GFT-1007",
+      "predicted": "GFT-1007",
+      "confidence": 0.977,
+      "status": "matched",
+      "baseline": "GFT-1007",
+      "ok": true
+    },
+    {
+      "query": "दिया सेट",
+      "store": "product",
+      "expected": "GFT-1007",
+      "predicted": "GFT-1007",
+      "confidence": 0.989,
+      "status": "matched",
+      "baseline": "GFT-1007",
+      "ok": true
+    },
+    {
+      "query": "candle trio",
+      "store": "product",
+      "expected": "GFT-1008",
+      "predicted": "GFT-1008",
+      "confidence": 0.999,
+      "status": "matched",
+      "baseline": "GFT-1008",
+      "ok": true
+    },
+    {
+      "query": "scented candles",
+      "store": "product",
+      "expected": "GFT-1008",
+      "predicted": "GFT-1008",
+      "confidence": 0.998,
+      "status": "matched",
+      "baseline": "GFT-1008",
+      "ok": true
+    },
+    {
+      "query": "Logitech keyboard",
+      "store": "product",
+      "expected": "GFT-2001",
+      "predicted": "GFT-2001",
+      "confidence": 0.998,
+      "status": "matched",
+      "baseline": "GFT-2001",
+      "ok": true
+    },
+    {
+      "query": "logitech wala keyboard",
+      "store": "product",
+      "expected": "GFT-2001",
+      "predicted": "GFT-2001",
+      "confidence": 0.996,
+      "status": "matched",
+      "baseline": "GFT-2001",
+      "ok": true
+    },
+    {
+      "query": "लोगितेक कीबोर्ड",
+      "store": "product",
+      "expected": "GFT-2001",
+      "predicted": "GFT-2001",
+      "confidence": 0.974,
+      "status": "matched",
+      "baseline": "GFT-2001",
+      "ok": true
+    },
+    {
+      "query": "K380 wireless keyboard",
+      "store": "product",
+      "expected": "GFT-2001",
+      "predicted": "GFT-2001",
+      "confidence": 1.0,
+      "status": "matched",
+      "baseline": "GFT-2001",
+      "ok": true
+    },
+    {
+      "query": "LGT-K380-GR Logitech K380 Wireless Keyboard",
+      "store": "product",
+      "expected": "GFT-2001",
+      "predicted": "GFT-2001",
+      "confidence": 1.0,
+      "status": "matched",
+      "baseline": "GFT-2001",
+      "ok": true
+    },
+    {
+      "query": "logitech mouse",
+      "store": "product",
+      "expected": "GFT-2003",
+      "predicted": "GFT-2003",
+      "confidence": 0.996,
+      "status": "matched",
+      "baseline": "GFT-2003",
+      "ok": true
+    },
+    {
+      "query": "silent mouse M331",
+      "store": "product",
+      "expected": "GFT-2003",
+      "predicted": "GFT-2003",
+      "confidence": 1.0,
+      "status": "matched",
+      "baseline": "GFT-2003",
+      "ok": true
+    },
+    {
+      "query": "rose bouquet",
+      "store": "product",
+      "expected": "GFT-3002",
+      "predicted": "GFT-3002",
+      "confidence": 0.945,
+      "status": "matched",
+      "baseline": "GFT-3002",
+      "ok": true
+    },
+    {
+      "query": "गुलाब बुके",
+      "store": "product",
+      "expected": "GFT-3002",
+      "predicted": "GFT-3002",
+      "confidence": 0.981,
+      "status": "matched",
+      "baseline": "GFT-3002",
+      "ok": true
+    },
+    {
+      "query": "Rose bouquet premium",
+      "store": "product",
+      "expected": "GFT-3002",
+      "predicted": "GFT-3002",
+      "confidence": 0.979,
+      "status": "matched",
+      "baseline": "GFT-3002",
+      "ok": true
+    },
+    {
+      "query": "gerbera bouquet",
+      "store": "product",
+      "expected": "GFT-3001",
+      "predicted": "GFT-3001",
+      "confidence": 0.987,
+      "status": "matched",
+      "baseline": "GFT-3001",
+      "ok": true
+    },
+    {
+      "query": "Gerbera mix bouquet",
+      "store": "product",
+      "expected": "GFT-3001",
+      "predicted": "GFT-3001",
+      "confidence": 0.982,
+      "status": "matched",
+      "baseline": "GFT-3001",
+      "ok": true
+    },
+    {
+      "query": "graffiti wall panel",
+      "store": "product",
+      "expected": "GFT-4001",
+      "predicted": "GFT-4001",
+      "confidence": 0.955,
+      "status": "matched",
+      "baseline": "GFT-4001",
+      "ok": true
+    },
+    {
+      "query": "WALL PANEL (GRAFFITI)",
+      "store": "product",
+      "expected": "GFT-4001",
+      "predicted": "GFT-4001",
+      "confidence": 0.999,
+      "status": "matched",
+      "baseline": "GFT-4001",
+      "ok": true
+    },
+    {
+      "query": "logo card",
+      "store": "product",
+      "expected": "GFT-5001",
+      "predicted": "GFT-5001",
+      "confidence": 0.982,
+      "status": "matched",
+      "baseline": "GFT-5001",
+      "ok": true
+    },
+    {
+      "query": "greeting card with logo",
+      "store": "product",
+      "expected": "GFT-5001",
+      "predicted": "GFT-5001",
+      "confidence": 0.998,
+      "status": "matched",
+      "baseline": "GFT-5001",
+      "ok": true
+    },
+    {
+      "query": "gift wrap ribbon",
+      "store": "product",
+      "expected": "GFT-5002",
+      "predicted": "GFT-5002",
+      "confidence": 0.998,
+      "status": "matched",
+      "baseline": "GFT-5002",
+      "ok": true
+    },
+    {
+      "query": "Diwali box",
+      "store": "product",
+      "expected": null,
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "GFT-1002",
+      "ok": true
+    },
+    {
+      "query": "gift box",
+      "store": "product",
+      "expected": null,
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "GFT-1002",
+      "ok": true
+    },
+    {
+      "query": "hamper",
+      "store": "product",
+      "expected": "GFT-1003",
+      "predicted": "GFT-1003",
+      "confidence": 0.862,
+      "status": "matched",
+      "baseline": "GFT-1003",
+      "ok": true
+    },
+    {
+      "query": "laptop bag 15 inch",
+      "store": "product",
+      "expected": null,
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "GFT-1005",
+      "ok": true
+    },
+    {
+      "query": "samsung galaxy phone",
+      "store": "product",
+      "expected": null,
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "GFT-2001",
+      "ok": true
+    },
+    {
+      "query": "christmas tree 6ft",
+      "store": "product",
+      "expected": null,
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "GFT-1004",
+      "ok": true
+    },
+    {
+      "query": "TechMart Peripherals",
+      "store": "supplier",
+      "expected": "SUP-238",
+      "predicted": "SUP-238",
+      "confidence": 0.999,
+      "status": "matched",
+      "baseline": "SUP-238",
+      "ok": true
+    },
+    {
+      "query": "TECHMART PERIPH",
+      "store": "supplier",
+      "expected": "SUP-238",
+      "predicted": "SUP-238",
+      "confidence": 0.96,
+      "status": "matched",
+      "baseline": "SUP-238",
+      "ok": true
+    },
+    {
+      "query": "logitech distributor",
+      "store": "supplier",
+      "expected": "SUP-238",
+      "predicted": "SUP-238",
+      "confidence": 0.997,
+      "status": "matched",
+      "baseline": "SUP-238",
+      "ok": true
+    },
+    {
+      "query": "टेकमार्ट",
+      "store": "supplier",
+      "expected": "SUP-238",
+      "predicted": "SUP-238",
+      "confidence": 0.999,
+      "status": "matched",
+      "baseline": "SUP-238",
+      "ok": true
+    },
+    {
+      "query": "Sai Phool Wala",
+      "store": "supplier",
+      "expected": "SUP-117",
+      "predicted": "SUP-117",
+      "confidence": 0.999,
+      "status": "matched",
+      "baseline": "SUP-117",
+      "ok": true
+    },
+    {
+      "query": "flower wala bill",
+      "store": "supplier",
+      "expected": "SUP-117",
+      "predicted": "SUP-117",
+      "confidence": 0.869,
+      "status": "matched",
+      "baseline": "SUP-117",
+      "ok": true
+    },
+    {
+      "query": "साई फूल वाला",
+      "store": "supplier",
+      "expected": "SUP-117",
+      "predicted": "SUP-117",
+      "confidence": 0.999,
+      "status": "matched",
+      "baseline": "SUP-117",
+      "ok": true
+    },
+    {
+      "query": "Greenleaf Florist",
+      "store": "supplier",
+      "expected": "SUP-122",
+      "predicted": "SUP-122",
+      "confidence": 0.999,
+      "status": "matched",
+      "baseline": "SUP-122",
+      "ok": true
+    },
+    {
+      "query": "Royal Packaging",
+      "store": "supplier",
+      "expected": "SUP-101",
+      "predicted": "SUP-101",
+      "confidence": 0.997,
+      "status": "matched",
+      "baseline": "SUP-101",
+      "ok": true
+    },
+    {
+      "query": "box supplier",
+      "store": "supplier",
+      "expected": "SUP-101",
+      "predicted": "SUP-101",
+      "confidence": 0.998,
+      "status": "matched",
+      "baseline": "SUP-101",
+      "ok": true
+    },
+    {
+      "query": "mithai wala",
+      "store": "supplier",
+      "expected": "SUP-142",
+      "predicted": "SUP-142",
+      "confidence": 0.998,
+      "status": "matched",
+      "baseline": "SUP-142",
+      "ok": true
+    },
+    {
+      "query": "Karachi Dry Fruits",
+      "store": "supplier",
+      "expected": "SUP-142",
+      "predicted": "SUP-142",
+      "confidence": 0.992,
+      "status": "matched",
+      "baseline": "SUP-142",
+      "ok": true
+    },
+    {
+      "query": "diya wala",
+      "store": "supplier",
+      "expected": "SUP-150",
+      "predicted": "SUP-150",
+      "confidence": 0.999,
+      "status": "matched",
+      "baseline": "SUP-150",
+      "ok": true
+    },
+    {
+      "query": "Printwell cards",
+      "store": "supplier",
+      "expected": "SUP-163",
+      "predicted": "SUP-163",
+      "confidence": 0.996,
+      "status": "matched",
+      "baseline": "SUP-163",
+      "ok": true
+    },
+    {
+      "query": "chocolate supplier",
+      "store": "supplier",
+      "expected": "SUP-190",
+      "predicted": "SUP-190",
+      "confidence": 0.997,
+      "status": "matched",
+      "baseline": "SUP-190",
+      "ok": true
+    },
+    {
+      "query": "graffiti vendor",
+      "store": "supplier",
+      "expected": null,
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "SUP-311",
+      "ok": true
+    },
+    {
+      "query": "G DECOR PUNE",
+      "store": "supplier",
+      "expected": null,
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "SUP-310",
+      "ok": true
+    },
+    {
+      "query": "grafitti wala",
+      "store": "supplier",
+      "expected": "SUP-311",
+      "predicted": "SUP-311",
+      "confidence": 0.887,
+      "status": "matched",
+      "baseline": "SUP-311",
+      "ok": true
+    },
+    {
+      "query": "xyz traders",
+      "store": "supplier",
+      "expected": null,
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "SUP-142",
+      "ok": true
+    },
+    {
+      "query": "Reliance Retail",
+      "store": "supplier",
+      "expected": null,
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "SUP-238",
+      "ok": true
+    },
+    {
+      "query": "Mahalaxmi Steel Works",
+      "store": "supplier",
+      "expected": null,
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "SUP-150",
+      "ok": true
+    },
+    {
+      "query": "Zenith Pharma",
+      "store": "customer",
+      "expected": "CUST-001",
+      "predicted": "CUST-001",
+      "confidence": 0.995,
+      "status": "matched",
+      "baseline": "CUST-001",
+      "ok": true
+    },
+    {
+      "query": "ज़ेनिथ फार्मा",
+      "store": "customer",
+      "expected": "CUST-001",
+      "predicted": "CUST-001",
+      "confidence": 1.0,
+      "status": "matched",
+      "baseline": "CUST-001",
+      "ok": true
+    },
+    {
+      "query": "zenith",
+      "store": "customer",
+      "expected": "CUST-001",
+      "predicted": "CUST-001",
+      "confidence": 0.838,
+      "status": "matched",
+      "baseline": "CUST-001",
+      "ok": true
+    },
+    {
+      "query": "Aarav Fintech",
+      "store": "customer",
+      "expected": "CUST-002",
+      "predicted": "CUST-002",
+      "confidence": 0.993,
+      "status": "matched",
+      "baseline": "CUST-002",
+      "ok": true
+    },
+    {
+      "query": "aarav",
+      "store": "customer",
+      "expected": "CUST-002",
+      "predicted": "CUST-002",
+      "confidence": 0.92,
+      "status": "matched",
+      "baseline": "CUST-002",
+      "ok": true
+    },
+    {
+      "query": "Kaveri Textiles",
+      "store": "customer",
+      "expected": "CUST-003",
+      "predicted": "CUST-003",
+      "confidence": 0.997,
+      "status": "matched",
+      "baseline": "CUST-003",
+      "ok": true
+    },
+    {
+      "query": "BLUEPEAK SOFTWARE",
+      "store": "customer",
+      "expected": "CUST-004",
+      "predicted": "CUST-004",
+      "confidence": 0.996,
+      "status": "matched",
+      "baseline": "CUST-004",
+      "ok": true
+    },
+    {
+      "query": "blue peak",
+      "store": "customer",
+      "expected": "CUST-004",
+      "predicted": "CUST-004",
+      "confidence": 0.995,
+      "status": "matched",
+      "baseline": "CUST-004",
+      "ok": true
+    },
+    {
+      "query": "Acme Industries",
+      "store": "customer",
+      "expected": null,
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "CUST-003",
+      "ok": true
+    },
+    {
+      "query": "Sharma and Sons",
+      "store": "customer",
+      "expected": null,
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "CUST-001",
+      "ok": true
+    },
+    {
+      "query": "premiyum diwali bax",
+      "store": "product",
+      "expected": "GFT-1001",
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "GFT-1001",
+      "ok": false
+    },
+    {
+      "query": "lojitech keybord",
+      "store": "product",
+      "expected": "GFT-2001",
+      "predicted": "GFT-2001",
+      "confidence": 0.994,
+      "status": "matched",
+      "baseline": "GFT-2001",
+      "ok": true
+    },
+    {
+      "query": "kaju katli wala dibba",
+      "store": "product",
+      "expected": null,
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "GFT-1002",
+      "ok": true
+    },
+    {
+      "query": "phool wala",
+      "store": "supplier",
+      "expected": "SUP-117",
+      "predicted": "SUP-117",
+      "confidence": 0.996,
+      "status": "matched",
+      "baseline": "SUP-117",
+      "ok": true
+    },
+    {
+      "query": "tech mart pune",
+      "store": "supplier",
+      "expected": "SUP-238",
+      "predicted": "SUP-238",
+      "confidence": 0.993,
+      "status": "matched",
+      "baseline": "SUP-238",
+      "ok": true
+    },
+    {
+      "query": "pack wala royal",
+      "store": "supplier",
+      "expected": "SUP-101",
+      "predicted": "SUP-101",
+      "confidence": 0.997,
+      "status": "matched",
+      "baseline": "SUP-101",
+      "ok": true
+    },
+    {
+      "query": "gulab ka bouquet 24 pcs",
+      "store": "product",
+      "expected": "GFT-3002",
+      "predicted": "GFT-3002",
+      "confidence": 0.938,
+      "status": "matched",
+      "baseline": "GFT-3002",
+      "ok": true
+    },
+    {
+      "query": "cndle set",
+      "store": "product",
+      "expected": "GFT-1008",
+      "predicted": "GFT-1008",
+      "confidence": 0.959,
+      "status": "matched",
+      "baseline": "GFT-1007",
+      "ok": true
+    },
+    {
+      "query": "zenit pharma",
+      "store": "customer",
+      "expected": "CUST-001",
+      "predicted": "CUST-001",
+      "confidence": 0.985,
+      "status": "matched",
+      "baseline": "CUST-001",
+      "ok": true
+    },
+    {
+      "query": "HDFC bank charges",
+      "store": "supplier",
+      "expected": null,
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "SUP-190",
+      "ok": true
+    },
+    {
+      "query": "petrol pump bill",
+      "store": "supplier",
+      "expected": null,
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "SUP-163",
+      "ok": true
+    },
+    {
+      "query": "अमेज़न बिज़नेस",
+      "store": "supplier",
+      "expected": null,
+      "predicted": null,
+      "confidence": null,
+      "status": "no_confident_match",
+      "baseline": "SUP-190",
+      "ok": true
+    }
+  ],
+  "sie": {
+    "total_calls": 261,
+    "total_credits": 19.0,
+    "by_model": {
+      "BAAI/bge-m3": {
+        "calls": 175,
+        "credits": 0.0
+      },
+      "Qwen/Qwen3-Reranker-4B": {
+        "calls": 86,
+        "credits": 19.0
+      }
+    }
+  }
+}

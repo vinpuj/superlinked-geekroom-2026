@@ -1,0 +1,281 @@
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 01_zenith_text  text | hinglish | typed as customer_order (45%)              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+  read: Namaste bhaiya, Zenith Pharma se Rohit bol raha hu. Diwali ke liye 50 
+Premium Diwali Box chahiye, 28 Oct tak Pune office me bhej dena. Logo wala card 
+bhi lagana. Advance 1,00,000 UPI se bhej diya hai, UTR 628100123456.
+                                                           
+ field                value              conf   support    
+ ───────────────────────────────────────────────────────── 
+ delivery_date        2026-10-28          85%   normalised 
+ delivery_city        Pune                88%   substring  
+ advance_amount_inr   100000              98%   span-model 
+ payment_reference    UTR 628100123456    83%   span-model 
+                                                           
+  • Premium Diwali Gift Box  qty 50, fillable 50
+                                                                                
+ match           reference                       result                         
+ ────────────────────────────────────────────────────────────────────────────── 
+ customer        +91 98200 11111                 CUST-001 Zenith Pharma Pvt Ltd 
+                                                 (99%)                          
+ product         Premium Diwali Box              GFT-1001 Premium Diwali Gift   
+                                                 Box (91%)                      
+ payment_payer   UPI/CR/628100123456/ZENITH      CUST-001 Zenith Pharma Pvt Ltd 
+                 PHARMA                          (99%)                          
+                                                                                
+  R-STOCK    pass    GFT-1001: 50 requested, 180 in stock.
+  R-LEAD     pass    GFT-1001: 16 days to delivery, lead time 3.
+  R-ADVANCE  pass    Advance ₹100,000 verified in ledger (ref UTR 628100123456, 
+2026-10-06).
+  R-CREDIT   pass    Exposure ₹157,200 within the ₹500,000 credit limit.
+  DECISION: READY_FOR_APPROVAL  Order from Zenith Pharma Pvt Ltd: 1 line(s) 
+matched, ₹137,200 incl. GST. Waiting for a person to approve.
+╭──────────────────── → customer:Rohit   awaiting_approval ────────────────────╮
+│ Hi Rohit, aapka order 50 x Premium Diwali Gift Box ke liye confirm ho gaya   │
+│ hai. Total amount ₹137,200 hai aur delivery date 28 Oct 2026 rakhi gayi hai. │
+╰──────────────── guard: Safe (None) · numbers ok: True · llm ─────────────────╯
+  ⏸ APR-001 awaiting human approval: confirm_order_and_raise_purchase_orders  
+₹137,200 → CUST-001
+  SIE: 10 calls, 0.0 credits
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 02_zenith_voice  voice | hi | typed as customer_order (31%)                  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+  read: जेनित पर्मासे रोगित बोल रहाफू. वीस लोगितेक, कीबोर और पंच, कूलो के बुके बीडोर दीगे.
+  • कीबोर  qty 0
+  • पंच  qty 0
+                                                                                
+ match      reference         result                                            
+ ────────────────────────────────────────────────────────────────────────────── 
+ customer   +91 98200 11111   CUST-001 Zenith Pharma Pvt Ltd (99%)              
+ product    कीबोर               No confident match found (best candidate GFT-2001 
+                              only 76%)                                         
+ product    पंच                No confident match found                          
+                                                                                
+  R-CREDIT   pass    Exposure ₹120,000 within the ₹500,000 credit limit.
+  DECISION: NEEDS_REVIEW  Order from Zenith Pharma Pvt Ltd has a reference the 
+agent will not guess; a person must pick.
+     because: No confident match found for: कीबोर, पंच
+     because: All checks passed.
+╭──────────────────── → customer:Rohit   blocked_by_guard ─────────────────────╮
+│ नमस्ते Rohit, ऑर्डर पक्का करने के लिए कृपया बताइए आपको ठीक-ठीक कौन सा चाहिए: the exact product │
+│ name and quantity।                                                           │
+╰─ guard: Safe (None) · numbers ok: True · template (LLM draft rejected: guard─╯
+  SIE: 13 calls, 0.0 credits
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 03_techmart_gst_invoice  pdf | en | typed as supplier_invoice (89%)          ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+  read: ## TAX INVOICE  TechMart Peripherals Pvt Ltd Plot 14, Hinjewadi Phase 2,
+Pune 411057  GSTIN: 27AAKCT4821M1ZV   |   State: 27 Maharashtra  Phone: +91 
+98220 40238   UPI: techmart@hdfcbank  ## Bill To / Ship To:  Sankalp Gifting Co 
+P…
+                                                                          
+ field               value                          conf   support        
+ ──────────────────────────────────────────────────────────────────────── 
+ invoice_number      TM/26-27/0412                  100%   span-model     
+ invoice_date        2026-10-09                      85%   normalised     
+ supplier_name       TechMart Peripherals Pvt Ltd    97%   span-model     
+ supplier_gstin      27AAKCT4821M1ZV                 99%   checksum-valid 
+ supplier_phone      +91 98220 40238                100%   span-model     
+ supplier_upi        techmart@hdfcbank               88%   substring      
+ recipient_name      Sankalp Gifting Co Pvt Ltd      94%   span-model     
+ recipient_gstin     27AAKCS5560E1Z7                 99%   span-model     
+ po_reference        PO-7741                        100%   span-model     
+ subtotal            69900.0                         95%   span-model     
+ gst_total           12582.0                         95%   span-model     
+ grand_total         82482.0                         98%   span-model     
+ payment_reference   628277001122                    61%   span-model     
+ advance_paid        40000                           84%   span-model     
+ delivery_date       2026-10-14                      85%   normalised     
+                                                                          
+  • LGT-K380-GR Logitech K380 Wireless Keyboard  qty 20
+                                                                                
+ match      reference                          result                           
+ ────────────────────────────────────────────────────────────────────────────── 
+ supplier   TechMart Peripherals Pvt Ltd       SUP-238 TechMart Peripherals Pvt 
+                                               Ltd (99%)                        
+ product    LGT-K380-GR Logitech K380          GFT-2001 Logitech K380 Wireless  
+            Wireless                           Keyboard (100%)                  
+                                                                                
+  R-GSTIN    pass    GSTIN 27AAKCT4821M1ZV valid (checksum) and matches the 
+supplier master.
+  R-MATH     pass    Line amounts and totals reconcile.
+  R-3WAY     pass    Matches PO-7741 on item, quantity and rate (tolerance 
+2.0%).
+  R-ADVANCE  pass    Advance ₹40,000 verified in ledger (ref 628277001122).
+  DECISION: READY_FOR_APPROVAL  Bill TM/26-27/0412 from TechMart Peripherals Pvt
+Ltd matches its PO. ₹42,482 payable; payout waits for a person.
+╭─────────────────── → supplier:SUP-238   awaiting_approval ───────────────────╮
+│ Hi, this is from the ops desk. We have received your invoice TM/26-27/0412   │
+│ for ₹42,482. Please confirm that we can proceed with the payment processing. │
+│ Thanks.                                                                      │
+╰──────────────── guard: Safe (None) · numbers ok: True · llm ─────────────────╯
+  ⏸ APR-002 awaiting human approval: pay_supplier_via_upi  ₹42,482 → SUP-238
+  SIE: 9 calls, 0.0 credits
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 04_flower_wala_bill  pdf | en | typed as supplier_invoice (39%)              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+  read: <!-- image -->  ## साई फूल वाला  |  Fresh flowers - bouquets - decoration
+Shop 4, Laxmi Road, Pune  GSTIN 27BKLPS7733Q1Z1    Ph +91 98900 11117  Bill no. 
+0087            dt 11/10/26 To: Sankalp Gifting Co (Baner)  Rose bouquet p…
+                                                                        
+ field               value                        conf   support        
+ ────────────────────────────────────────────────────────────────────── 
+ invoice_number      0087                          85%   span-model     
+ invoice_date        2026-10-11                    85%   normalised     
+ supplier_name       साई फूल वाला                      88%   substring      
+ supplier_gstin      27BKLPS7733Q1Z1               99%   checksum-valid 
+ supplier_phone      +91 98900 11117               92%   span-model     
+ supplier_upi        saiphool@okaxis               88%   substring      
+ recipient_name      Sankalp Gifting Co (Baner)    95%   span-model     
+ gst_total           988                           88%   substring      
+ grand_total         20750                         80%   span-model     
+ payment_reference   628288334455                  99%   span-model     
+ advance_paid        8000                          88%   span-model     
+ delivery_date       2026-10-12                    85%   normalised     
+                                                                        
+  • Rose bouquet premium  qty 25
+  • Gerbera mix bouquet  qty 10
+  • Delivery / tempo charges  qty None
+                                                                                
+ match      reference              result                                       
+ ────────────────────────────────────────────────────────────────────────────── 
+ supplier   साई फूल वाला               SUP-117 Sai Phool Wala Bouquets (99%)        
+ product    Rose bouquet premium   GFT-3002 Premium Rose Bouquet (98%)          
+ product    Gerbera mix bouquet    GFT-3001 Seasonal Flower Bouquet (Medium)    
+                                   (98%)                                        
+                                                                                
+  R-GSTIN    pass    GSTIN 27BKLPS7733Q1Z1 valid (checksum) and matches the 
+supplier master.
+  R-MATH     pass    Line amounts and totals reconcile.
+  R-3WAY     pass    Matches PO-7752 on item, quantity and rate (tolerance 
+2.0%).
+  R-ADVANCE  pass    Advance ₹8,000 verified in ledger (ref 628288334455).
+  DECISION: READY_FOR_APPROVAL  Bill 0087 from Sai Phool Wala Bouquets matches 
+its PO. ₹12,750 payable; payout waits for a person.
+╭─────────────────── → supplier:SUP-117   awaiting_approval ───────────────────╮
+│ Hi, yeh hai bill 0087 ka acknowledgement. Total payable amount ₹12,750 hai.  │
+│ Please confirm receipt of this message.                                      │
+╰──────────────── guard: Safe (None) · numbers ok: True · llm ─────────────────╯
+  ⏸ APR-003 awaiting human approval: pay_supplier_via_upi  ₹12,750 → SUP-117
+  SIE: 11 calls, 0.0 credits
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 05_graffiti_kachha_bill  image | hinglish | typed as supplier_invoice (66%)  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+  read: GRAFFITI VENDOR - KACHHA BILL DATE 10-10-26 SANKALP GIFTING PUNE  WALL 
+PANEL (GRAFFITI) 4 x 1200 = 4800  DELIVERY - 0 TOTAL 4800/-  CASH / UPI MIL GAYA
+- SIGN
+                                                           
+ field            value                  conf   support    
+ ───────────────────────────────────────────────────────── 
+ invoice_date     2026-10-10              85%   normalised 
+ supplier_name    GRAFFITI VENDOR         92%   span-model 
+ recipient_name   SANKALP GIFTING PUNE    88%   substring  
+ grand_total      4800                    90%   span-model 
+                                                           
+  • WALL PANEL (GRAFFITI)  qty 4
+                                                                                
+ match      reference               result                                      
+ ────────────────────────────────────────────────────────────────────────────── 
+ supplier   GRAFFITI VENDOR         No confident match found (ambiguous between 
+                                    SUP-311 Grafitti Wall Art Studio vs SUP-310 
+                                    Graffiti Walls Decor)                       
+ product    WALL PANEL (GRAFFITI)   GFT-4001 Graffiti Wall Decor Panel (100%)   
+                                                                                
+  hint for the reviewer: catalogue links GFT-4001 to SUP-310 (not auto-accepted:
+unregistered vendor payout)
+  R-GSTIN    info    No GSTIN on the document (unregistered supplier or kachha 
+bill): no input tax credit can be claimed.
+  R-MATH     pass    Line amounts and totals reconcile.
+  DECISION: NEEDS_REVIEW  Bill from GRAFFITI VENDOR: the agent will not guess 
+the vendor; routed to a person with the candidates.
+     because: No confident match found (ambiguous between SUP-311 Grafitti Wall 
+Art Studio vs SUP-310 Graffiti Walls Decor)
+╭────────────────────── → internal:owner   ready_to_send ──────────────────────╮
+│ [GiftDesk] Needs a person. Bill (no number), ₹4,800: No confident match      │
+│ found (ambiguous between SUP-311 Grafitti Wall Art Studio vs SUP-310         │
+│ Graffiti Walls Decor)                                                        │
+╰────── guard: Safe (None) · numbers ok: True · internal notice (no LLM) ──────╯
+  SIE: 11 calls, 0.0 credits
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 06_bank_upi_export  csv | en | typed as bank_export (100%)                   ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+  read: Date,Narration,Ref No,Debit,Credit 2026-10-06,UPI/CR/628100123456/ZENITH
+PHARMA PVT/HDFC,628100123456,,100000.00 2026-10-08,UPI/DR/628277001122/TECHMART 
+PERIPH/HDFC,628277001122,40000.00, 2026-10-09,UPI/DR/628288334455/SAI PHOOL W…
+                                                                                
+ match               reference           result                                 
+ ────────────────────────────────────────────────────────────────────────────── 
+ bank_counterparty   ZENITH PHARMA PVT   CUST-001 Zenith Pharma Pvt Ltd (99%)   
+ bank_counterparty   TECHMART PERIPH     SUP-238 TechMart Peripherals Pvt Ltd   
+                                         (96%)                                  
+ bank_counterparty   SAI PHOOL WALA      SUP-117 Sai Phool Wala Bouquets (100%) 
+ bank_counterparty   G DECOR PUNE        No confident match found (ambiguous    
+                                         between SUP-310 Graffiti Walls Decor   
+                                         vs SUP-311 Grafitti Wall Art Studio)   
+ bank_counterparty   BLUEPEAK SOFTWARE   CUST-004 BluePeak Software Pvt Ltd     
+                                         (100%)                                 
+ bank_counterparty   KAVERI TEXTILES     CUST-003 Kaveri Textiles Ltd (100%)    
+                                                                                
+  R-LEDGER   ask     5/6 rows matched to a known party; 1 sent to review.
+  DECISION: NEEDS_REVIEW  Reconciled 6 bank rows; 1 could not be matched 
+confidently and were not guessed.
+     because: No confident match found (ambiguous between SUP-310 Graffiti Walls
+Decor vs SUP-311 Grafitti Wall Art Studio)
+  SIE: 12 calls, 0.0 credits
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ 07_aarav_text  text | en | typed as customer_order (80%)                     ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+  read: Hi, this is Neha from Aarav Fintech. We need 200 Royal Diwali Hamper 
+delivered to our Mumbai office by 20 Oct. Please bill on credit as usual.
+                                                             
+ field                     value           conf   support    
+ ─────────────────────────────────────────────────────────── 
+ customer_name_mentioned   Aarav Fintech    95%   span-model 
+ delivery_date             2026-10-20       85%   normalised 
+ delivery_city             Mumbai           88%   substring  
+                                                             
+  • Royal Diwali Hamper  qty 200, fillable 60
+                                                                         
+ match      reference             result                                 
+ ─────────────────────────────────────────────────────────────────────── 
+ customer   +91 98190 22222       CUST-002 Aarav Fintech Solutions (99%) 
+ product    Royal Diwali Hamper   GFT-1003 Royal Diwali Hamper (98%)     
+                                                                         
+  R-STOCK    partial GFT-1003 Royal Diwali Hamper: asked 200, only 60 in stock; 
+can fill 60 now, 140 short.
+  R-LEAD     pass    GFT-1003: 8 days to delivery, lead time 5.
+  R-CREDIT   hold    Aarav Fintech Solutions: outstanding ₹185,000 + this order 
+₹322,560 = ₹507,560, above the ₹200,000 credit limit.
+  DECISION: HOLD  Order from Aarav Fintech Solutions is held by a rule; nothing 
+is committed.
+     because: GFT-1003 Royal Diwali Hamper: asked 200, only 60 in stock; can 
+fill 60 now, 140 short.
+     because: Aarav Fintech Solutions: outstanding ₹185,000 + this order 
+₹322,560 = ₹507,560, above the ₹200,000 credit limit.
+╭────────────────────── → customer:Neha   ready_to_send ───────────────────────╮
+│ Hi Neha, we are currently holding your order to ensure everything is         │
+│ processed correctly. Please let us know if you need any assistance with the  │
+│ next steps. We look forward to hearing from you soon.                        │
+╰──────────────── guard: Safe (None) · numbers ok: True · llm ─────────────────╯
+  SIE: 8 calls, 0.0 credits
+
+                              GiftDesk run summary                              
+╭─────────────────────┬──────────────────┬────────────────────┬────────────────╮
+│ case                │ type             │ decision           │ needs a person │
+├─────────────────────┼──────────────────┼────────────────────┼────────────────┤
+│ 01_zenith_text      │ customer_order   │ ready_for_approval │ 1 approval(s)  │
+│ 02_zenith_voice     │ customer_order   │ needs_review       │ review         │
+│ 03_techmart_gst_in… │ supplier_invoice │ ready_for_approval │ 1 approval(s)  │
+│ 04_flower_wala_bill │ supplier_invoice │ ready_for_approval │ 1 approval(s)  │
+│ 05_graffiti_kachha… │ supplier_invoice │ needs_review       │ review         │
+│ 06_bank_upi_export  │ bank_export      │ needs_review       │ review         │
+│ 07_aarav_text       │ customer_order   │ hold               │ review         │
+╰─────────────────────┴──────────────────┴────────────────────┴────────────────╯
+SIE total: 77 calls, 0.0 credits. Review queue: 5 open item(s). Approvals 
+staged: 3. JSON in /home/user/superlinked-geekroom-2026/out/

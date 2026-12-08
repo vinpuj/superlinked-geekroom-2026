@@ -1,0 +1,265 @@
+[
+  {
+    "sku": "GFT-1001",
+    "name": "Premium Diwali Gift Box",
+    "aliases": [
+      "premium diwali box",
+      "premium box",
+      "प्रीमियम दिवाली बॉक्स"
+    ],
+    "price": 2450,
+    "gst": 12,
+    "stock": 180,
+    "lead_days": 3,
+    "supplier": "SUP-142",
+    "desc": "Dry fruits 400g, mithai 250g, silver-finish diya pair, logo card, premium rigid box"
+  },
+  {
+    "sku": "GFT-1002",
+    "name": "Classic Diwali Gift Box",
+    "aliases": [
+      "classic diwali box",
+      "classic box",
+      "क्लासिक दिवाली बॉक्स"
+    ],
+    "price": 1450,
+    "gst": 12,
+    "stock": 400,
+    "lead_days": 2,
+    "supplier": "SUP-142",
+    "desc": "Dry fruits 200g, kaju katli 200g, diya, logo card"
+  },
+  {
+    "sku": "GFT-1003",
+    "name": "Royal Diwali Hamper",
+    "aliases": [
+      "royal hamper",
+      "royal diwali box",
+      "shahi hamper",
+      "रॉयल दिवाली हैम्पर"
+    ],
+    "price": 4800,
+    "gst": 12,
+    "stock": 60,
+    "lead_days": 5,
+    "supplier": "SUP-142",
+    "desc": "Cane basket, premium dry fruits 800g, chocolates, brass diya set, scented candles"
+  },
+  {
+    "sku": "GFT-1004",
+    "name": "Mithai Delight Box",
+    "aliases": [
+      "mithai box",
+      "sweet box",
+      "मिठाई डिलाइट बॉक्स"
+    ],
+    "price": 1850,
+    "gst": 5,
+    "stock": 220,
+    "lead_days": 2,
+    "supplier": "SUP-142",
+    "desc": "Assorted mithai 750g in wooden tray"
+  },
+  {
+    "sku": "GFT-1005",
+    "name": "Dry Fruit Treat Box 500g",
+    "aliases": [
+      "dry fruit box",
+      "dryfruit box",
+      "मेवा बॉक्स"
+    ],
+    "price": 1250,
+    "gst": 12,
+    "stock": 300,
+    "lead_days": 2,
+    "supplier": "SUP-142",
+    "desc": "Almond, cashew, raisin, pista 500g"
+  },
+  {
+    "sku": "GFT-1006",
+    "name": "Chocolate Truffle Gift Box",
+    "aliases": [
+      "chocolate box",
+      "truffle box",
+      "choco box"
+    ],
+    "price": 980,
+    "gst": 18,
+    "stock": 150,
+    "lead_days": 3,
+    "supplier": "SUP-190",
+    "desc": "12 assorted truffles"
+  },
+  {
+    "sku": "GFT-1007",
+    "name": "Diwali Diya Set of 6",
+    "aliases": [
+      "diya set",
+      "diya",
+      "दिया सेट"
+    ],
+    "price": 450,
+    "gst": 12,
+    "stock": 500,
+    "lead_days": 2,
+    "supplier": "SUP-150",
+    "desc": "Hand-painted clay diyas, set of six"
+  },
+  {
+    "sku": "GFT-1008",
+    "name": "Scented Candle Trio",
+    "aliases": [
+      "candle set",
+      "candles",
+      "मोमबत्ती"
+    ],
+    "price": 690,
+    "gst": 18,
+    "stock": 260,
+    "lead_days": 2,
+    "supplier": "SUP-150",
+    "desc": "Three soy scented candles"
+  },
+  {
+    "sku": "GFT-2001",
+    "name": "Logitech K380 Wireless Keyboard",
+    "aliases": [
+      "logitech keyboard",
+      "wireless keyboard",
+      "logitech k380",
+      "k380",
+      "लॉजिटेक कीबोर्ड",
+      "keyboard"
+    ],
+    "price": 3495,
+    "gst": 18,
+    "stock": 40,
+    "lead_days": 4,
+    "supplier": "SUP-238",
+    "desc": "Bluetooth multi-device keyboard, graphite"
+  },
+  {
+    "sku": "GFT-2003",
+    "name": "Logitech M331 Silent Mouse",
+    "aliases": [
+      "logitech mouse",
+      "silent mouse",
+      "m331",
+      "mouse",
+      "लॉजिटेक माउस"
+    ],
+    "price": 1295,
+    "gst": 18,
+    "stock": 55,
+    "lead_days": 4,
+    "supplier": "SUP-238",
+    "desc": "Silent wireless mouse"
+  },
+  {
+    "sku": "GFT-3001",
+    "name": "Seasonal Flower Bouquet (Medium)",
+    "aliases": [
+      "flower bouquet",
+      "bouquet",
+      "phool bouquet",
+      "फूलों का बुके",
+      "gerbera bouquet"
+    ],
+    "price": 650,
+    "gst": 5,
+    "stock": 100,
+    "lead_days": 1,
+    "supplier": "SUP-117",
+    "desc": "Mixed seasonal flowers, medium wrap"
+  },
+  {
+    "sku": "GFT-3002",
+    "name": "Premium Rose Bouquet",
+    "aliases": [
+      "rose bouquet",
+      "roses",
+      "gulab bouquet",
+      "गुलाब बुके"
+    ],
+    "price": 1200,
+    "gst": 5,
+    "stock": 60,
+    "lead_days": 1,
+    "supplier": "SUP-117",
+    "desc": "24 red roses, premium wrap"
+  },
+  {
+    "sku": "GFT-4001",
+    "name": "Graffiti Wall Decor Panel",
+    "aliases": [
+      "graffiti panel",
+      "wall panel",
+      "grafitti panel",
+      "decor panel"
+    ],
+    "price": 1500,
+    "gst": 18,
+    "stock": 30,
+    "lead_days": 6,
+    "supplier": "SUP-310",
+    "desc": "Hand-painted graffiti MDF panel, 2x2 ft"
+  },
+  {
+    "sku": "GFT-4002",
+    "name": "Decorative Graffiti Canvas",
+    "aliases": [
+      "graffiti canvas",
+      "canvas art"
+    ],
+    "price": 2200,
+    "gst": 18,
+    "stock": 20,
+    "lead_days": 7,
+    "supplier": "SUP-311",
+    "desc": "Stretched canvas graffiti art, 18x24 in"
+  },
+  {
+    "sku": "GFT-5001",
+    "name": "Custom Logo Greeting Card",
+    "aliases": [
+      "logo card",
+      "greeting card",
+      "printed card"
+    ],
+    "price": 60,
+    "gst": 12,
+    "stock": 2000,
+    "lead_days": 3,
+    "supplier": "SUP-163",
+    "desc": "Printed card with company logo"
+  },
+  {
+    "sku": "GFT-5002",
+    "name": "Gift Wrap & Ribbon Kit",
+    "aliases": [
+      "gift wrap",
+      "ribbon"
+    ],
+    "price": 120,
+    "gst": 12,
+    "stock": 900,
+    "lead_days": 1,
+    "supplier": "SUP-101",
+    "desc": "Wrap sheet, ribbon, tag"
+  },
+  {
+    "sku": "GFT-5003",
+    "name": "Rigid Gift Box (Empty, Large)",
+    "aliases": [
+      "empty box",
+      "rigid box",
+      "large box"
+    ],
+    "price": 210,
+    "gst": 12,
+    "stock": 700,
+    "lead_days": 2,
+    "supplier": "SUP-101",
+    "desc": "Magnetic closure rigid box"
+  }
+]
