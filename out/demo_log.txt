@@ -195,9 +195,9 @@ the vendor; routed to a person with the candidates.
      because: No confident match found (ambiguous between SUP-311 Grafitti Wall 
 Art Studio vs SUP-310 Graffiti Walls Decor)
 ╭────────────────────── → internal:owner   ready_to_send ──────────────────────╮
-│ [GiftDesk] Needs a person. Bill (no number), ₹4,800: No confident match      │
-│ found (ambiguous between SUP-311 Grafitti Wall Art Studio vs SUP-310         │
-│ Graffiti Walls Decor)                                                        │
+│ [Koffee-with-Karan-hamper] Needs a person. Bill (no number), ₹4,800: No      │
+│ confident match found (ambiguous between SUP-311 Grafitti Wall Art Studio vs │
+│ SUP-310 Graffiti Walls Decor)                                                │
 ╰────── guard: Safe (None) · numbers ok: True · internal notice (no LLM) ──────╯
   SIE: 11 calls, 0.0 credits
 
@@ -265,7 +265,7 @@ fill 60 now, 140 short.
 ╰──────────────── guard: Safe (None) · numbers ok: True · llm ─────────────────╯
   SIE: 8 calls, 0.0 credits
 
-                              GiftDesk run summary                              
+                      Koffee-with-Karan-hamper run summary                      
 ╭─────────────────────┬──────────────────┬────────────────────┬────────────────╮
 │ case                │ type             │ decision           │ needs a person │
 ├─────────────────────┼──────────────────┼────────────────────┼────────────────┤

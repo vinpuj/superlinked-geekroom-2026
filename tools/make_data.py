@@ -1,4 +1,4 @@
-"""Generate the synthetic company data and demo inbox for GiftDesk.
+"""Generate the synthetic company data and demo inbox for Koffee-with-Karan-hamper.
 
 All names, GSTINs, phone numbers and amounts are fictional. GSTINs are generated with the real
 checksum so the validator exercises real logic. Re-run to regenerate; replace any inbox file with a
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from giftdesk.validators import gstin_checksum  # noqa: E402
+from koffee_with_karan_hamper.validators import gstin_checksum  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 MAS = ROOT / "data" / "masters"
@@ -88,7 +88,7 @@ CUSTOMERS = [
          gstin=gstin("29", "AABCB7712F"), credit_limit=400000, outstanding=60000, preferred_lang="en", contact="Anita"),
 ]
 
-# Purchase orders raised by GiftDesk to its suppliers (the left side of the three-way match)
+# Purchase orders raised by Koffee-with-Karan-hamper to its suppliers (the left side of the three-way match)
 POS = [
     dict(po="PO-7741", supplier="SUP-238", date="2026-10-05", items=[dict(sku="GFT-2001", qty=20, rate=3495)], delivery="2026-10-14"),
     dict(po="PO-7752", supplier="SUP-117", date="2026-10-07", items=[dict(sku="GFT-3002", qty=25, rate=650), dict(sku="GFT-3001", qty=10, rate=420)], delivery="2026-10-12"),

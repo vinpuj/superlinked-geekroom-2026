@@ -1,11 +1,11 @@
-# GiftDesk: WhatsApp, voice, bills and UPI exports to approved transactions
+# Koffee-with-Karan-hamper: WhatsApp, voice, bills and UPI exports to approved transactions
 
 Superlinked has permission to republish this project as an example.
 
 - **Workflow:** The ops desk of a corporate gifting company takes customer orders over WhatsApp, buys from local suppliers, and pays them. Today someone retypes each order, squints at the bills and checks UPI statements by hand.
 - **Input:** Hinglish and English WhatsApp text, a Hindi voice note, a structured GST invoice PDF, an unstructured flower-shop bill PDF (Hindi + English), a photo of a handwritten kachha bill, and a UPI/bank export CSV.
 - **Action:** Typed JSON records with per-field confidence, every messy reference matched to a catalogue / supplier / customer / ledger entry with a confidence score (or an explicit `No confident match found` routed to a review queue), a decision with reasons, a reply in the sender's language checked by a guard model, and a staged action (confirm order, pay supplier) that waits for a person to approve.
-- **Proof:** `giftdesk eval` runs 86 messy references: 69/70 correct, 0 wrong confident answers, 16/16 unanswerable references refused. A nearest-neighbour baseline on the same set confidently answers all 16 of those wrongly. Details below.
+- **Proof:** `koffee-with-karan-hamper eval` runs 86 messy references: 69/70 correct, 0 wrong confident answers, 16/16 unanswerable references refused. A nearest-neighbour baseline on the same set confidently answers all 16 of those wrongly. Details below.
 
 Built on [Superlinked SIE](https://github.com/superlinked/sie) (Serverless). Track 1: Agentic Businesses in India.
 
@@ -41,9 +41,9 @@ input file -> ingest -> type -> extract -> match -> rules -> reply -> guard -> a
 | Reply drafting | `Qwen/Qwen3.8-27B-FP8` | Facts-only prompt, then a numeric faithfulness check |
 | Output guard | `fastino/gliguard-LLMGuardrails-300M` then `Qwen/Qwen3Guard-Gen-4B` | Fast pre-filter, then the stronger verdict. A draft that fails is replaced by a template |
 
-Confidence for a match is: the cross-encoder says the candidate is plausible, and the hybrid score separates it from the runner-up. Accept only if confidence is at least 80% and the margin to the second plausible candidate is at least 0.15. Everything else returns `No confident match found`, with the top candidates, to `out/review_queue.json`. Thresholds and business rules (credit, stock, lead time, GST registration, PO tolerance, payout limits) are in `giftdesk/store.py` and `giftdesk/rules.py`.
+Confidence for a match is: the cross-encoder says the candidate is plausible, and the hybrid score separates it from the runner-up. Accept only if confidence is at least 80% and the margin to the second plausible candidate is at least 0.15. Everything else returns `No confident match found`, with the top candidates, to `out/review_queue.json`. Thresholds and business rules (credit, stock, lead time, GST registration, PO tolerance, payout limits) are in `koffee_with_karan_hamper/store.py` and `koffee_with_karan_hamper/rules.py`.
 
-Money safety: nothing is ever executed by the agent. Order confirmations and supplier payouts are staged as `APR-xxx` approvals; `giftdesk approve APR-001` is the human step (mock API, nothing real moves).
+Money safety: nothing is ever executed by the agent. Order confirmations and supplier payouts are staged as `APR-xxx` approvals; `koffee-with-karan-hamper approve APR-001` is the human step (mock API, nothing real moves).
 
 ## Run it
 
@@ -53,11 +53,11 @@ Needs Python 3.12+ and a SIE Serverless key from console.superlinked.com.
 pip install -e .
 export SIE_API_KEY=sk-sie-...
 python tools/make_data.py      # regenerate synthetic masters and inbox (optional, already committed)
-giftdesk demo                  # all inbox items, with decisions, messages and JSON in out/
-giftdesk run data/inbox/03_techmart_gst_invoice.pdf --json
-giftdesk review                # the human review queue
-giftdesk approve APR-002       # a person approves a staged payout
-giftdesk eval                  # matching accuracy and abstention vs a top-1 baseline
+koffee-with-karan-hamper demo                  # all inbox items, with decisions, messages and JSON in out/
+koffee-with-karan-hamper run data/inbox/03_techmart_gst_invoice.pdf --json
+koffee-with-karan-hamper review                # the human review queue
+koffee-with-karan-hamper approve APR-002       # a person approves a staged payout
+koffee-with-karan-hamper eval                  # matching accuracy and abstention vs a top-1 baseline
 ```
 
 SIE responses are cached on disk in `.cache/` so reruns are free; pass `--no-cache` for live calls. A full `demo` run costs roughly 600 credits on a cold cache.
@@ -66,9 +66,9 @@ Use your own files: drop any `.txt` (WhatsApp export line), `.wav/.ogg/.mp3`, `.
 
 ## Evidence
 
-`giftdesk eval` (86 references: product, supplier and customer names in English, Hinglish, Devanagari and with typos; 16 have no right answer):
+`koffee-with-karan-hamper eval` (86 references: product, supplier and customer names in English, Hinglish, Devanagari and with typos; 16 have no right answer):
 
-| | GiftDesk | Always pick nearest neighbour |
+| | Koffee-with-Karan-hamper | Always pick nearest neighbour |
 |---|---|---|
 | Correct on the 70 answerable | 69 | 69 |
 | Wrong but confident | 0 | 1 |
@@ -81,7 +81,7 @@ Other proof points built into every case JSON in `out/`: per-field extraction co
 
 ## What exists already, and what this adds
 
-The closest products I know of are accounting suites with receipt capture and a WhatsApp channel, such as Zoho Books (its WhatsApp integration documents outbound notifications for invoices, orders and receipts) and invoice-capture tools like Dext. I have not verified their current feature sets in depth, so check before you rely on this comparison. What GiftDesk handles that those do not document: inbound orders in Hinglish and voice, handwritten kachha bills, resolving references like "flower wala bill" against a supplier master, and explicit abstention with a review queue instead of a silent pick.
+The closest products I know of are accounting suites with receipt capture and a WhatsApp channel, such as Zoho Books (its WhatsApp integration documents outbound notifications for invoices, orders and receipts) and invoice-capture tools like Dext. I have not verified their current feature sets in depth, so check before you rely on this comparison. What Koffee-with-Karan-hamper handles that those do not document: inbound orders in Hinglish and voice, handwritten kachha bills, resolving references like "flower wala bill" against a supplier master, and explicit abstention with a review queue instead of a silent pick.
 
 ## Limits, stated plainly
 
@@ -95,7 +95,7 @@ The closest products I know of are accounting suites with receipt capture and a 
 ## Layout
 
 ```
-giftdesk/   sie.py (all model calls, cache, credit ledger)  extract.py  match.py  rules.py  reply.py  agent.py  cli.py
+koffee_with_karan_hamper/   sie.py (all model calls, cache, credit ledger)  extract.py  match.py  rules.py  reply.py  agent.py  cli.py
 data/       masters/ (catalogue, suppliers, customers, POs, ledger)   inbox/ (the 7 demo inputs)
 eval/       match_set.json  run_eval.py  results.json
 out/        case JSON, review queue, approvals, demo log

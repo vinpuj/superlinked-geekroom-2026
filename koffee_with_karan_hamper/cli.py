@@ -1,11 +1,11 @@
-"""giftdesk CLI.
+"""koffee-with-karan-hamper CLI.
 
-  giftdesk demo                  run every inbox item, print decisions, write out/*.json
-  giftdesk run <file> [--json]   process one file
-  giftdesk review                list the human review queue
-  giftdesk resolve REV-001 SUP-310   a person picks; the agent learns the alias
-  giftdesk approve APR-001       a person approves a staged money action
-  giftdesk eval                  matching + extraction accuracy on the labelled set
+  koffee-with-karan-hamper demo                  run every inbox item, print decisions, write out/*.json
+  koffee-with-karan-hamper run <file> [--json]   process one file
+  koffee-with-karan-hamper review                list the human review queue
+  koffee-with-karan-hamper resolve REV-001 SUP-310   a person picks; the agent learns the alias
+  koffee-with-karan-hamper approve APR-001       a person approves a staged money action
+  koffee-with-karan-hamper eval                  matching + extraction accuracy on the labelled set
 """
 from __future__ import annotations
 
@@ -101,7 +101,7 @@ def cmd_demo(args: argparse.Namespace) -> None:
         render_case(case)
         results.append(case)
     (OUT / "approvals.json").write_text(json.dumps(agent.approvals, indent=2))
-    t = Table(title="GiftDesk run summary", box=box.ROUNDED)
+    t = Table(title="Koffee-with-Karan-hamper run summary", box=box.ROUNDED)
     for c in ("case", "type", "decision", "needs a person"):
         t.add_column(c)
     for c in results:
@@ -156,6 +156,7 @@ def cmd_approve(args: argparse.Namespace) -> None:
 
 
 def cmd_eval(args: argparse.Namespace) -> None:
+    sys.path.insert(0, str(ROOT))  # eval/ lives at the repo root, not in the installed package
     from eval.run_eval import run
     run(console)
 
@@ -163,8 +164,8 @@ def cmd_eval(args: argparse.Namespace) -> None:
 def main() -> None:
     if args_nocache := ("--no-cache" in sys.argv):
         sys.argv.remove("--no-cache")
-        os.environ["GIFTDESK_NOCACHE"] = "1"
-    ap = argparse.ArgumentParser(prog="giftdesk", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+        os.environ["KOFFEE_HAMPER_NOCACHE"] = "1"
+    ap = argparse.ArgumentParser(prog="koffee-with-karan-hamper", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("demo").set_defaults(fn=cmd_demo)
     r = sub.add_parser("run"); r.add_argument("file"); r.add_argument("--json", action="store_true"); r.set_defaults(fn=cmd_run)

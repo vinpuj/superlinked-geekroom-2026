@@ -874,7 +874,7 @@
   ],
   "sie": {
     "total_calls": 261,
-    "total_credits": 19.0,
+    "total_credits": 0.0,
     "by_model": {
       "BAAI/bge-m3": {
         "calls": 175,
@@ -882,7 +882,7 @@
       },
       "Qwen/Qwen3-Reranker-4B": {
         "calls": 86,
-        "credits": 19.0
+        "credits": 0.0
       }
     }
   }

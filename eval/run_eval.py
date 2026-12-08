@@ -1,6 +1,6 @@
 """Proof for the README: matching accuracy with abstention, vs a baseline that always picks the nearest neighbour.
 
-  GiftDesk      : hybrid retrieval (SIE bge-m3 dense+sparse+lexical) -> SIE cross-encoder rerank -> accept only if confident
+  Koffee-with-Karan-hamper      : hybrid retrieval (SIE bge-m3 dense+sparse+lexical) -> SIE cross-encoder rerank -> accept only if confident
   Baseline      : bge-m3 dense nearest neighbour, always answers (what most 'embed and pick top-1' pipelines do)
 """
 from __future__ import annotations
@@ -11,9 +11,9 @@ from pathlib import Path
 import numpy as np
 from rich.table import Table
 
-from giftdesk import sie
-from giftdesk.match import Matcher
-from giftdesk.store import Masters
+from koffee_with_karan_hamper import sie
+from koffee_with_karan_hamper.match import Matcher
+from koffee_with_karan_hamper.store import Masters
 
 HERE = Path(__file__).resolve().parent
 
@@ -46,7 +46,7 @@ def run(console) -> dict:
                      "status": r.status, "baseline": base, "ok": pred == exp})
     a, u = stats["answerable"], stats["unanswerable"]
     t = Table(title=f"Matching eval: {len(data)} messy references ({a} answerable, {u} should abstain)")
-    t.add_column("metric"); t.add_column("GiftDesk", justify="right"); t.add_column("top-1 baseline", justify="right")
+    t.add_column("metric"); t.add_column("Koffee-with-Karan-hamper", justify="right"); t.add_column("top-1 baseline", justify="right")
     t.add_row("correct on answerable", f"{stats['correct']}/{a} ({stats['correct']/a:.0%})", f"{stats['base_correct']}/{a} ({stats['base_correct']/a:.0%})")
     t.add_row("wrong confident answer", f"{stats['wrong']}", f"{a - stats['base_correct']}")
     t.add_row("abstained on answerable (sent to human)", f"{stats['abstained_answerable']}", "0")

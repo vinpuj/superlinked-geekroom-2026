@@ -1,4 +1,4 @@
-"""Thin wrapper over Superlinked SIE (Serverless). Every model call in GiftDesk goes through here.
+"""Thin wrapper over Superlinked SIE (Serverless). Every model call in Koffee-with-Karan-hamper goes through here.
 
 Keeps a per-run ledger of which SIE model did what and how many credits it cost, so the
 CLI can show "SIE calls" next to every decision.
@@ -74,7 +74,7 @@ def _credits(res: Any) -> float:
         return 0.0
 
 
-CACHE_DIR = Path(os.environ.get("GIFTDESK_CACHE", Path(__file__).resolve().parent.parent / ".cache" / "sie"))
+CACHE_DIR = Path(os.environ.get("KOFFEE_HAMPER_CACHE", Path(__file__).resolve().parent.parent / ".cache" / "sie"))
 
 
 def _key(model: str, task: str, payload: Any) -> Path:
@@ -86,8 +86,8 @@ def _key(model: str, task: str, payload: Any) -> Path:
 
 def _timed(model: str, task: str, fn, payload: Any = None):
     """Run an SIE call. Results are cached on disk by (model, task, input) so dev reruns and demos are free;
-    set GIFTDESK_NOCACHE=1 to force live calls. Cached hits are recorded with 0 credits."""
-    use_cache = payload is not None and not os.environ.get("GIFTDESK_NOCACHE")
+    set KOFFEE_HAMPER_NOCACHE=1 to force live calls. Cached hits are recorded with 0 credits."""
+    use_cache = payload is not None and not os.environ.get("KOFFEE_HAMPER_NOCACHE")
     path = _key(model, task, payload) if use_cache else None
     if path and path.exists():
         res = json.loads(path.read_text())
@@ -201,7 +201,7 @@ def chat(messages: list[dict[str, Any]], *, model: str = M_LLM, max_tokens: int 
     if json_mode:
         body["response_format"] = {"type": "json_object"}
     headers = {"Authorization": f"Bearer {os.environ.get('SIE_API_KEY', 'proxy-injected')}"}
-    cpath = _key(model, "chat", body) if not os.environ.get("GIFTDESK_NOCACHE") else None
+    cpath = _key(model, "chat", body) if not os.environ.get("KOFFEE_HAMPER_NOCACHE") else None
     if cpath and cpath.exists():
         USAGE.add(model, "generate (cached)", 0.0, 0)
         return json.loads(cpath.read_text())["content"]

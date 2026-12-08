@@ -1,4 +1,4 @@
-"""GiftDesk agent: one inbox item in, one auditable case record out.
+"""Koffee-with-Karan-hamper agent: one inbox item in, one auditable case record out.
 
     ingest (SIE speech / OCR / doc)  ->  type + extract (SIE)  ->  match against masters (SIE embed + rerank)
     ->  rules + decision (explained)  ->  reply in the sender's language  ->  guard (SIE)  ->  approval gate
@@ -274,7 +274,7 @@ class Agent:
         elif status in ("needs_review", "hold"):
             note = f"Bill {rec.get('invoice_number') or '(no number)'}, {rl.inr(total)}: " + "; ".join(reasons[:2])
             msgs.append(rp.compose("order_hold", "en", {"name": "owner"}, audience="internal owner", commits_money=False, to="internal:owner")
-                        | {"text": f"[GiftDesk] Needs a person. {note}", "source": "internal notice (no LLM)"})
+                        | {"text": f"[Koffee-with-Karan-hamper] Needs a person. {note}", "source": "internal notice (no LLM)"})
             if status == "hold":
                 self._queue(cid, "rule_hold", "; ".join(reasons), [], supplier=sup["id"] if sup else None)
         case["messages"] = msgs

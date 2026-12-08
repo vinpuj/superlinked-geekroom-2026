@@ -4,4 +4,5 @@ __pycache__/
 .cache/
 data/.cache/
 .env
+koffee_with_karan_hamper.egg-info/
 giftdesk.egg-info/

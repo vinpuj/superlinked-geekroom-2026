@@ -220,7 +220,7 @@
       "to": "internal:owner",
       "language": "en",
       "kind": "order_hold",
-      "text": "[GiftDesk] Needs a person. Bill (no number), ₹4,800: No confident match found (ambiguous between SUP-311 Grafitti Wall Art Studio vs SUP-310 Graffiti Walls Decor)",
+      "text": "[Koffee-with-Karan-hamper] Needs a person. Bill (no number), ₹4,800: No confident match found (ambiguous between SUP-311 Grafitti Wall Art Studio vs SUP-310 Graffiti Walls Decor)",
       "source": "internal notice (no LLM)",
       "numeric_check": {
         "ok": true,
