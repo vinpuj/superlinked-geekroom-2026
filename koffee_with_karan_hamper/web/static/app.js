@@ -208,9 +208,9 @@ async function renderProof() {
         <div class="kpi"><div class="v">${s.correct_abstain}/${u}</div><div class="l">unanswerable references refused ("No confident match found")</div></div>
         <div class="kpi"><div class="v">${u}/${u}</div><div class="l">of those a nearest-neighbour baseline answers confidently, wrongly</div></div></div>
       <h3 style="margin-top:6px">Refusing to guess</h3>
-      ${row("Koffee-with-Karan-hamper refused", s.correct_abstain, u, "")}${row("Top-1 baseline refused", 0, u, "low")}
+      ${row("Koffee with Karan Hamper refused", s.correct_abstain, u, "")}${row("Top-1 baseline refused", 0, u, "low")}
       <h3 style="margin-top:14px">Confident wrong answers</h3>
-      ${row("Koffee-with-Karan-hamper", s.wrong, a, "low")}${row("Top-1 baseline", a - s.base_correct, a, "low")}</div>
+      ${row("Koffee with Karan Hamper", s.wrong, a, "low")}${row("Top-1 baseline", a - s.base_correct, a, "low")}</div>
     <div class="card sec"><h3>${bad.length ? "Where it did not match" : "All references"}</h3>
       ${bad.length ? `<table><tr><th>Reference</th><th>Store</th><th>Expected</th><th>Got</th></tr>${bad.map((r) => `<tr><td>${esc(r.query)}</td><td>${esc(r.store)}</td><td class="mono">${esc(r.expected || "none")}</td><td class="mono">${esc(r.predicted || "sent to a person")}</td></tr>`).join("")}</table>` : ""}
       <details style="margin-top:12px"><summary>All ${e.rows.length} references</summary><table><tr><th>Reference</th><th>Store</th><th>Expected</th><th>Predicted</th><th class="num">Conf.</th></tr>${e.rows.map((r) => `<tr><td>${esc(r.query)}</td><td>${esc(r.store)}</td><td class="mono">${esc(r.expected || "none")}</td><td class="mono">${esc(r.predicted || "refused")}</td><td class="num">${r.confidence != null ? pct(r.confidence) : ""}</td></tr>`).join("")}</table></details>
