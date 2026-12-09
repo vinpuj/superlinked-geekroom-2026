@@ -166,6 +166,12 @@ def cmd_serve(args: argparse.Namespace) -> None:
     run(args.host, args.port, open_browser=not args.no_browser)
 
 
+def cmd_build_static(args: argparse.Namespace) -> None:
+    from .static_build import build
+    out = build(Path(args.out), Path(args.inbox) if args.inbox else None)
+    console.print(f"Static site written to [bold]{out}[/]. Deploy that folder (see README, Hosting).")
+
+
 def cmd_eval(args: argparse.Namespace) -> None:
     sys.path.insert(0, str(ROOT))  # eval/ lives at the repo root, not in the installed package
     from eval.run_eval import run
@@ -187,6 +193,7 @@ def main() -> None:
     rs = sub.add_parser("resolve"); rs.add_argument("id"); rs.add_argument("target"); rs.set_defaults(fn=cmd_resolve)
     ap_ = sub.add_parser("approve"); ap_.add_argument("id"); ap_.set_defaults(fn=cmd_approve)
     sub.add_parser("eval").set_defaults(fn=cmd_eval)
+    bs = sub.add_parser("build-static"); bs.add_argument("--out", default=str(ROOT / "site")); bs.add_argument("--inbox", default=None); bs.set_defaults(fn=cmd_build_static)
     sv = sub.add_parser("serve"); sv.add_argument("--host", default="127.0.0.1"); sv.add_argument("--port", type=int, default=8000)
     sv.add_argument("--no-browser", action="store_true"); sv.add_argument("--pace", type=float, default=0.45, help="seconds to pause per cached model call so the pipeline is watchable (0 = instant)"); sv.set_defaults(fn=cmd_serve)
     a = ap.parse_args()

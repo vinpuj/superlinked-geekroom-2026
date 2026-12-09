@@ -25,7 +25,55 @@ const TASK_LABEL = {
 let S = { inbox: [], review: [], approvals: [], stats: {} };
 let sel = null, tab = "case", running = new Set(), liveTrace = {}, cases = {};
 
+/* ---------- hosted replay mode: recorded runs of the real agent, no backend, no API key ---------- */
+const REPLAY = window.REPLAY || null;
+const RS = { processed: new Set(), picked: {}, resolvedItems: {}, approved: {} };
+function rCase(id) {
+  const base = REPLAY.base[id]; if (!base) return null;
+  const v = REPLAY.resolved[id];
+  const c = v && RS.picked[id] ? v.case : base;
+  const items = (c.review_items || []).map((r) => (RS.resolvedItems[r.id] ? { ...r, status: "resolved", resolved_to: RS.resolvedItems[r.id] } : r));
+  return { ...c, review_items: items, sie_calls: (c.sie_calls || []).map((e) => ({ ...e, task: String(e.task).replace(" (cached)", "") })) };
+}
+function rState() {
+  const cs = [...RS.processed].map(rCase).filter(Boolean);
+  const inbox = REPLAY.inbox.map((f) => { const c = RS.processed.has(f.id) ? rCase(f.id) : null; return c ? { ...f, status: c.decision.status, summary: c.decision.summary, doc_type: c.input.doc_type } : { ...f }; });
+  const by = (st) => cs.filter((c) => c.decision.status === st).length;
+  return {
+    inbox, review: cs.flatMap((c) => c.review_items),
+    approvals: cs.flatMap((c) => (c.approvals || []).map((a) => (RS.approved[a.id] ? { ...a, status: "approved_by_human", mock_reference: RS.approved[a.id] } : a))),
+    engine: { status: "ready", error: null },
+    stats: { processed: cs.length, total: inbox.length, ready: by("ready_for_approval") + by("partial_ready_for_approval"), needs_review: by("needs_review"), hold: by("hold"),
+      credits: Math.round(cs.reduce((a, c) => a + (c.sie_credits || 0), 0) * 10) / 10, calls: cs.reduce((a, c) => a + (c.sie_calls || []).length, 0) },
+  };
+}
+async function replayApi(path, opts) {
+  let m;
+  if (path === "/api/state") return rState();
+  if ((m = path.match(/^\/api\/approvals\/(.+)\/approve$/))) { RS.approved[m[1]] = "MOCK-" + (10000 + Math.floor(Math.random() * 89999)); return { ok: true }; }
+  if ((m = path.match(/^\/api\/review\/(.+)\/resolve$/))) {
+    const target = JSON.parse(opts.body).target;
+    for (const [cid, v] of Object.entries(REPLAY.resolved)) {
+      const pk = v.picks.find((p) => p.review_id === m[1]);
+      if (!pk) continue;
+      if (pk.target !== target) return { ok: false, message: `This hosted replay recorded the pick ${pk.target}. Run the app locally to try other picks.` };
+      RS.picked[cid] = true; v.picks.forEach((p) => (RS.resolvedItems[p.review_id] = p.target));
+      return { ok: true, learned: { store: pk.store, id: pk.target, alias: pk.alias }, case: cid };
+    }
+    return { ok: false, message: "No recording for this pick in the hosted replay. Run the app locally to resolve it." };
+  }
+  if (path === "/api/reset") { RS.processed.clear(); RS.picked = {}; RS.resolvedItems = {}; RS.approved = {}; return { ok: true }; }
+  if (path === "/api/eval") { if (!REPLAY.eval) throw new Error("no eval results recorded"); return REPLAY.eval; }
+  throw new Error("Not available in the hosted replay: " + path.split("?")[0]);
+}
+function replayRun(id, handle) {
+  const c = rCase(id), calls = c.sie_calls || []; let i = 0;
+  const tick = () => { if (i < calls.length) { handle({ type: "sie", ...calls[i++] }); setTimeout(tick, 380); } else { RS.processed.add(id); handle({ type: "done", case: c }); } };
+  setTimeout(tick, 300);
+}
+
 async function api(path, opts) {
+  if (REPLAY) return replayApi(path, opts);
   const r = await fetch(path, opts);
   if (!r.ok) throw new Error((await r.text()) || r.statusText);
   return r.json();
@@ -46,6 +94,7 @@ async function refresh() {
 function renderBanner() {
   const en = S.engine || { status: "ready" }; const b = $("#banner");
   clearTimeout(pollTimer);
+  if (REPLAY) { b.innerHTML = `<div class="note" style="margin:0 0 14px;background:var(--blue-soft);color:var(--accent)">Hosted replay. Every case was processed by the real agent on Superlinked SIE and recorded. Nothing runs live here, so no key or credits are used. Run it locally for live calls and your own files.</div>`; return; }
   if (en.status === "starting") {
     b.innerHTML = `<div class="note" style="margin:0 0 14px;background:var(--blue-soft);color:var(--accent)">Warming up the SIE models (embedding the catalogue). A first live run can take a minute or two while models start.</div>`;
     pollTimer = setTimeout(refresh, 2500);
@@ -195,6 +244,7 @@ function wireCase(f) {
   document.querySelectorAll("[data-apr]").forEach((b) => (b.onclick = async () => { await api(`/api/approvals/${b.dataset.apr}/approve`, { method: "POST" }); toast("Approved. Mock API call recorded, nothing real moved."); await refresh(); renderView(); }));
   document.querySelectorAll("[data-pick]").forEach((b) => (b.onclick = async () => {
     const r = await api(`/api/review/${b.dataset.pick}/resolve`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: b.dataset.target }) });
+    if (r.ok === false) { toast(r.message, 6000); return; }
     toast(r.learned ? `Learned: "${r.learned.alias}" is ${r.learned.id}. Reprocessing...` : "Resolved."); await refresh(); if (r.case) run(r.case);
   }));
 }
@@ -233,7 +283,7 @@ async function renderProof() {
 function traceHead(events, live) {
   const h = $("#traceH"); if (!h) return;
   const cr = events.reduce((a, e) => a + (e.credits || 0), 0);
-  h.innerHTML = `Model calls on SIE ${live ? '<span class="chip blue">live</span>' : ""} <b>${events.length}</b> &middot; ${cr ? Math.round(cr * 10) / 10 + " credits" : "served from cache, 0 credits"}`;
+  h.innerHTML = `Model calls on SIE ${live ? '<span class="chip blue">live</span>' : ""} <b>${events.length}</b> &middot; ${cr ? Math.round(cr * 10) / 10 + " credits" : REPLAY ? "recorded run" : "served from cache, 0 credits"}`;
 }
 function traceRow(e) {
   const d = document.createElement("div");
@@ -259,19 +309,23 @@ function run(id) {
   return new Promise((resolve) => {
     if (running.has(id)) return resolve();
     running.add(id); liveTrace[id] = []; sel = id; tab = "case"; renderInbox(); renderTabs(); renderView();
-    const es = new EventSource(`/api/process/${encodeURIComponent(S.inbox.find((x) => x.id === id).name)}`);
-    es.onmessage = async (m) => {
-      const ev = JSON.parse(m.data);
+    let es = null; const close = () => es && es.close();
+    const handle = async (ev) => {
       if (ev.type === "sie") {
         liveTrace[id].push(ev);
         if (sel === id && tab === "case") { const tr = $("#trace"); if (tr) { tr.appendChild(traceRow(ev)); tr.scrollTop = tr.scrollHeight; } applyStages(liveTrace[id]); traceHead(liveTrace[id], true); }
       } else {
-        es.close(); running.delete(id);
+        close(); running.delete(id);
         if (ev.type === "done") cases[id] = ev.case; else toast("Error: " + ev.message, 6000);
         await refresh(); if (sel === id && tab === "case") renderView(); resolve();
       }
     };
-    es.onerror = () => { es.close(); if (running.has(id)) { running.delete(id); toast("Connection lost while processing."); refresh(); } resolve(); };
+    if (REPLAY) replayRun(id, handle);
+    else {
+      es = new EventSource(`/api/process/${encodeURIComponent(S.inbox.find((x) => x.id === id).name)}`);
+      es.onmessage = (m) => handle(JSON.parse(m.data));
+      es.onerror = () => { close(); if (running.has(id)) { running.delete(id); toast("Connection lost while processing."); refresh(); } resolve(); };
+    }
   });
 }
 
@@ -285,6 +339,7 @@ $("#reset").onclick = async () => { await api("/api/reset", { method: "POST" });
 $("#theme").onclick = () => { const d = document.documentElement; const n = d.dataset.theme === "dark" ? "light" : "dark"; d.dataset.theme = n; localStorage.setItem("kwk-theme", n); };
 if (localStorage.getItem("kwk-theme") === "dark") document.documentElement.dataset.theme = "dark";
 const drop = $("#drop");
+if (REPLAY) drop.textContent = "Uploads are off in the hosted replay. Run the app locally to try your own files.";
 ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
 ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
 drop.addEventListener("drop", async (e) => {

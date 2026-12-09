@@ -53,6 +53,21 @@ koffee-with-karan-hamper serve
 
 Opens http://127.0.0.1:8000. Pick an inbox item (or press **Run all**) and watch the pipeline run: each SIE model call streams in live, then the case opens up as what came in, what the agent read, the extracted record with per-field confidence, every match with its evidence, the rules and why, the guarded replies, and the approval gate. The **Review & approvals** tab holds what the agent refused to guess; picking a candidate teaches it an alias and reprocesses the case. The **Proof** tab shows the eval. Drag any voice note, PDF, photo, CSV or chat export onto the inbox to try your own. **Reset** clears learned aliases and approvals so the demo is repeatable. The CLI below does the same work without the browser.
 
+## Hosting on Vercel (static replay)
+
+The live app keeps state in memory, writes files and calls SIE with your key, so it does not fit Vercel's serverless functions, and a public link would spend your credits. Host a recorded replay instead: the same UI, driven by saved runs of the real agent, with no backend and no key.
+
+```bash
+koffee-with-karan-hamper --no-cache build-static
+```
+
+This runs every inbox file through the agent live (about 600 credits, so the recorded credits and calls are real), also records what happens after a person picks a candidate, and writes a plain static site to `site/`. Commit `site/`, then either:
+
+- **Vercel dashboard:** import the GitHub repo, set **Root Directory** to `site`, Framework Preset to **Other**, leave Build Command and Install Command empty, deploy.
+- **CLI:** `cd site && npx vercel --prod`.
+
+Rebuild and recommit `site/` whenever you change inbox files. Visitors can run all cases, watch the model calls, pick a vendor (the recorded pick), approve staged actions (mock) and open the Proof tab. Uploads and picks other than the recorded one need the local app.
+
 ## Run it (CLI)
 
 Needs Python 3.12+ and a SIE Serverless key from console.superlinked.com.

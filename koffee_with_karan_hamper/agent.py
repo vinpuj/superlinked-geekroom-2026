@@ -40,7 +40,8 @@ class Agent:
         return self.review.add({"case": case_id, "kind": kind, "reason": reason, "candidates": candidates or [], **extra})
 
     def _approval(self, case_id: str, action: str, amount: float, payee: str, detail: str) -> dict[str, Any]:
-        a = {"id": f"APR-{len(self.approvals) + 1:03d}", "case": case_id, "action": action, "amount_inr": amount, "payee": payee,
+        n = max([int(x["id"].split("-")[1]) for x in self.approvals] or [0]) + 1  # max+1 so IDs stay unique after a reprocess
+        a = {"id": f"APR-{n:03d}", "case": case_id, "action": action, "amount_inr": amount, "payee": payee,
              "detail": detail, "status": "pending_human_approval"}
         self.approvals.append(a)
         return a

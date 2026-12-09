@@ -52,7 +52,8 @@ class ReviewQueue:
         self.items: list[dict[str, Any]] = json.loads(self.path.read_text(encoding="utf-8")) if self.path.exists() else []
 
     def add(self, item: dict[str, Any]) -> str:
-        item = {**item, "id": f"REV-{len(self.items) + 1:03d}", "status": "open"}
+        n = max([int(x["id"].split("-")[1]) for x in self.items] or [0]) + 1  # max+1 so IDs stay unique after a reprocess
+        item = {**item, "id": f"REV-{n:03d}", "status": "open"}
         self.items.append(item)
         self.save()
         return item["id"]
