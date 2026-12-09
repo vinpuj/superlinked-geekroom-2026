@@ -59,7 +59,7 @@ Needs Python 3.12+ and a SIE Serverless key from console.superlinked.com.
 
 ```bash
 pip install -e .
-export SIE_API_KEY=sk-sie-...
+export SIE_API_KEY=sk-sie-...   # or put SIE_API_KEY=sk-sie-... in a file named .env in the repo folder (git-ignored)
 python tools/make_data.py      # regenerate synthetic masters and inbox (optional, already committed)
 koffee-with-karan-hamper demo                  # all inbox items, with decisions, messages and JSON in out/
 koffee-with-karan-hamper run data/inbox/03_techmart_gst_invoice.pdf --json

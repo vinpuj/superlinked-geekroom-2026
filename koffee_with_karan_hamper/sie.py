@@ -62,10 +62,32 @@ USAGE = Usage()
 _client: SIEClient | None = None
 
 
+def _load_dotenv() -> None:
+    """Read KEY=VALUE lines from <repo>/.env (git-ignored) so the key survives new terminals."""
+    env = Path(__file__).resolve().parent.parent / ".env"
+    if env.exists():
+        for line in env.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+def api_key() -> str:
+    _load_dotenv()
+    key = os.environ.get("SIE_API_KEY", "").strip()
+    if key:
+        return key
+    if os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy"):
+        return "proxy-injected"  # sandboxed environments inject the real key at the proxy
+    raise RuntimeError("SIE_API_KEY is not set. Create a key at console.superlinked.com, then either run "
+                       "`export SIE_API_KEY=sk-sie-...` in this terminal or put SIE_API_KEY=sk-sie-... in a file named .env in the repo folder.")
+
+
 def client() -> SIEClient:
     global _client
     if _client is None:
-        os.environ.setdefault("SIE_API_KEY", "proxy-injected")  # real key is injected or set by the user
+        os.environ["SIE_API_KEY"] = api_key()
         _client = SIEClient()
     return _client
 
@@ -204,7 +226,7 @@ def chat(messages: list[dict[str, Any]], *, model: str = M_LLM, max_tokens: int 
                             "chat_template_kwargs": {"enable_thinking": False}}
     if json_mode:
         body["response_format"] = {"type": "json_object"}
-    headers = {"Authorization": f"Bearer {os.environ.get('SIE_API_KEY', 'proxy-injected')}"}
+    headers = {"Authorization": f"Bearer {api_key()}"}
     cpath = _key(model, "chat", body) if not os.environ.get("KOFFEE_HAMPER_NOCACHE") else None
     if cpath and cpath.exists():
         USAGE.add(model, "generate (cached)", 0.0, 0)
