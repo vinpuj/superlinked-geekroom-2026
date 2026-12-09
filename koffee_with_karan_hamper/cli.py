@@ -156,6 +156,7 @@ def cmd_approve(args: argparse.Namespace) -> None:
 
 
 def cmd_serve(args: argparse.Namespace) -> None:
+    os.environ["KOFFEE_HAMPER_UI_DELAY"] = str(args.pace)
     from .web.server import run
     console.print(f"[bold]Koffee-with-Karan-hamper UI[/] on http://{args.host}:{args.port}  (Ctrl+C to stop)")
     run(args.host, args.port, open_browser=not args.no_browser)
@@ -183,7 +184,7 @@ def main() -> None:
     ap_ = sub.add_parser("approve"); ap_.add_argument("id"); ap_.set_defaults(fn=cmd_approve)
     sub.add_parser("eval").set_defaults(fn=cmd_eval)
     sv = sub.add_parser("serve"); sv.add_argument("--host", default="127.0.0.1"); sv.add_argument("--port", type=int, default=8000)
-    sv.add_argument("--no-browser", action="store_true"); sv.set_defaults(fn=cmd_serve)
+    sv.add_argument("--no-browser", action="store_true"); sv.add_argument("--pace", type=float, default=0.45, help="seconds to pause per cached model call so the pipeline is watchable (0 = instant)"); sv.set_defaults(fn=cmd_serve)
     a = ap.parse_args()
     a.fn(a)
 

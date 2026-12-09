@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 INBOX = ROOT / "data" / "inbox"
 STATIC = Path(__file__).resolve().parent / "static"
 ALIASES = OUT / "learned_aliases.json"
-UI_DELAY = float(os.environ.get("KOFFEE_HAMPER_UI_DELAY", "0.12"))  # lets cached runs still animate
+UI_DELAY = float(os.environ.get("KOFFEE_HAMPER_UI_DELAY", "0.45"))  # pause per cached call so the pipeline is watchable; live calls are already slow
 LOCK = threading.Lock()
 
 KIND_BY_EXT = {".txt": "chat", ".wav": "voice", ".mp3": "voice", ".ogg": "voice", ".m4a": "voice", ".opus": "voice", ".flac": "voice",
@@ -151,7 +151,8 @@ def process(name: str) -> StreamingResponse:
 
     def listener(call: dict[str, Any]) -> None:
         q.put({"type": "sie", **call})
-        time.sleep(UI_DELAY)
+        if "(cached)" in str(call["task"]):
+            time.sleep(UI_DELAY)
 
     def work() -> None:
         with LOCK:
