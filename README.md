@@ -13,8 +13,8 @@ Built on [Superlinked SIE](https://github.com/superlinked/sie) (Serverless). Tra
 
 | Case | Input | Language | What happens |
 |---|---|---|---|
-| 01 | WhatsApp text, "50 Premium Diwali Box ... UTR 6281..." | Hinglish | "Premium Diwali Box" matched to `GFT-1001` (91%), customer found from the sender's phone, advance verified against the UPI ledger, credit checked, order staged for approval, confirmation drafted in Hinglish |
-| 02 | Voice note (placeholder TTS audio, see below) | Hindi | Transcribed, noisy words go through the matcher; unmatched items trigger a clarification instead of a guess |
+| 01 | Voice note (placeholder TTS audio, see below) | Hindi | Transcribed, noisy words go through the matcher; unmatched items trigger a clarification instead of a guess |
+| 02 | WhatsApp text, "50 Premium Diwali Box ... UTR 6281..." | Hinglish | "Premium Diwali Box" matched to `GFT-1001` (91%), customer found from the sender's phone, advance verified against the UPI ledger, credit checked, order staged for approval, confirmation drafted in Hinglish |
 | 03 | GST invoice PDF from the keyboard supplier | English | Extracted, GSTIN checksum validated, three-way matched to `PO-7741`, ledger advance deducted, `SUP-238` matched (96-99%), payout of ₹42,482 staged for approval |
 | 04 | Unstructured flower bill PDF ("flower wala bill") | Hindi + English | Free-text lines turned into items, matched to `SUP-117` and to catalogue items, three-way matched to `PO-7752`, payout staged |
 | 05 | Photo of a handwritten kachha bill, "graffiti vendor" | Hinglish | Two vendors fit equally well: **`No confident match found (ambiguous between SUP-311 and SUP-310)`**. Review item created, reviewer hint shown, no payment staged |
@@ -94,7 +94,7 @@ The closest products I know of are accounting suites with receipt capture and a 
 ## Limits, stated plainly
 
 - All data is synthetic (names, GSTINs with valid checksums, amounts). No real WhatsApp or UPI API is connected; WhatsApp messages are exported text, payments are a CSV.
-- The Hindi voice note in `data/inbox/02_zenith_voice.wav` is robotic TTS, so the transcript is rough and the agent asks for clarification. Replace it with a real recording for a fair test.
+- The Hindi voice note in `data/inbox/01_zenith_voice.wav` is robotic TTS, so the transcript is rough and the agent asks for clarification. Replace it with a real recording for a fair test.
 - The kachha bill is a synthetic handwriting-style image. A real photo may need a vision model fallback.
 - Matching thresholds were set on this small catalogue (18 SKUs, 10 suppliers, 4 customers). A larger master needs recalibration.
 - The eval set was written by the author, so treat the numbers as a regression check, not a benchmark.

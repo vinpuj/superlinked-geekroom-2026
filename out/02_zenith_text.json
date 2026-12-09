@@ -1,7 +1,7 @@
 {
-  "case_id": "01_zenith_text",
+  "case_id": "02_zenith_text",
   "input": {
-    "file": "01_zenith_text.txt",
+    "file": "02_zenith_text.txt",
     "modality": "text",
     "channel": "whatsapp",
     "language": "hinglish",
@@ -265,8 +265,8 @@
   ],
   "approvals": [
     {
-      "id": "APR-002",
-      "case": "01_zenith_text",
+      "id": "APR-001",
+      "case": "02_zenith_text",
       "action": "confirm_order_and_raise_purchase_orders",
       "amount_inr": 137200.0,
       "payee": "CUST-001",

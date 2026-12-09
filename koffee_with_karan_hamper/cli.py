@@ -96,7 +96,11 @@ def cmd_demo(args: argparse.Namespace) -> None:
     agent = Agent()
     results = []
     for f in inbox_files():
-        case = agent.process(f)
+        try:
+            case = agent.process(f)
+        except Exception as e:  # one bad file (bad key, unsupported audio format) must not abort the whole demo
+            console.print(Panel(f"[bold red]{f.name}[/]\n{type(e).__name__}: {e}", title="could not process", border_style="red"))
+            continue
         save_case(case)
         render_case(case)
         results.append(case)

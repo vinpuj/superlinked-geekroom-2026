@@ -118,12 +118,12 @@ with open(INB / "06_bank_upi_export.csv", "w", newline="") as f:
 shutil.copy(INB / "06_bank_upi_export.csv", MAS / "payment_ledger.csv")
 
 # ------------------------------------------------------------------ inbox: WhatsApp text
-(INB / "01_zenith_text.txt").write_text(
+(INB / "02_zenith_text.txt").write_text(
     "[06/10/26, 10:14 am] +91 98200 11111: Namaste bhaiya, Zenith Pharma se Rohit bol raha hu. "
     "Diwali ke liye 50 Premium Diwali Box chahiye, 28 Oct tak Pune office me bhej dena. "
     "Logo wala card bhi lagana. Advance 1,00,000 UPI se bhej diya hai, UTR 628100123456.\n",
     encoding="utf-8")
-(INB / "01_zenith_text.meta.json").write_text(json.dumps({"channel": "whatsapp", "note": "Hinglish text order with advance payment"}))
+(INB / "02_zenith_text.meta.json").write_text(json.dumps({"channel": "whatsapp", "note": "Hinglish text order with advance payment"}))
 
 (INB / "07_aarav_text.txt").write_text(
     "[09/10/26, 04:41 pm] +91 98190 22222: Hi, this is Neha from Aarav Fintech. We need 200 Royal Diwali Hamper "
@@ -133,10 +133,10 @@ shutil.copy(INB / "06_bank_upi_export.csv", MAS / "payment_ledger.csv")
 # ------------------------------------------------------------------ inbox: Hindi voice note (espeak-ng; swap in a real recording)
 VOICE_TEXT = "ज़ेनिथ फार्मा से रोहित बोल रहा हूँ। बीस लॉजिटेक कीबोर्ड और पाँच फूलों के बुके भी जोड़ दीजिए।"
 if shutil.which("espeak-ng"):
-    subprocess.run(["espeak-ng", "-v", "hi", "-s", "150", "-w", str(INB / "02_zenith_voice.wav"), VOICE_TEXT], check=True)
+    subprocess.run(["espeak-ng", "-v", "hi", "-s", "150", "-w", str(INB / "01_zenith_voice.wav"), VOICE_TEXT], check=True)
 else:
-    print("espeak-ng not found: drop a real Hindi voice note at data/inbox/02_zenith_voice.(wav|ogg|mp3)")
-(INB / "02_zenith_voice.meta.json").write_text(json.dumps({"channel": "whatsapp-voice", "sender_phone": "+91 98200 11111", "note": "Hindi voice note adding items"}))
+    print("espeak-ng not found: drop a real Hindi voice note at data/inbox/01_zenith_voice.(wav|ogg|mp3)")
+(INB / "01_zenith_voice.meta.json").write_text(json.dumps({"channel": "whatsapp-voice", "sender_phone": "+91 98200 11111", "note": "Hindi voice note adding items"}))
 
 # ------------------------------------------------------------------ inbox: PDFs and handwritten bill
 from PIL import Image, ImageDraw, ImageFilter, ImageFont  # noqa: E402
