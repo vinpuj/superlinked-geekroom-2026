@@ -36,12 +36,23 @@ class State:
     def __init__(self) -> None:
         self.agent: Agent | None = None
         self.cases: dict[str, dict[str, Any]] = {}
+        self.engine = "starting"      # starting | ready | error
+        self.error: str | None = None
+
+    def warm(self) -> None:
+        """Build the agent (embeds the masters on SIE) in the background so the page never blocks on it."""
+        try:
+            self.boot()
+        except Exception as e:  # shown in the UI banner
+            self.engine, self.error = "error", f"{type(e).__name__}: {e}"
 
     def boot(self) -> Agent:
         if self.agent is None:
             ReviewQueue().reset()
+            self.engine, self.error = "starting", None
             self.agent = Agent()
             self._apply_aliases()
+            self.engine = "ready"
         return self.agent
 
     def _apply_aliases(self) -> None:
@@ -98,13 +109,14 @@ def _file_info(p: Path) -> dict[str, Any]:
 
 
 def _state() -> dict[str, Any]:
-    ag = S.boot()
+    ag = S.agent
     cases = list(S.cases.values())
     by = lambda st: sum(1 for c in cases if c["decision"]["status"] == st)  # noqa: E731
     return {
         "inbox": [_file_info(p) for p in _inbox()],
-        "review": ag.review.items,
-        "approvals": ag.approvals,
+        "engine": {"status": S.engine, "error": S.error},
+        "review": ag.review.items if ag else [],
+        "approvals": ag.approvals if ag else [],
         "stats": {"processed": len(cases), "total": len(_inbox()), "ready": by("ready_for_approval") + by("partial_ready_for_approval"),
                   "needs_review": by("needs_review"), "hold": by("hold"), "credits": round(sum(c.get("sie_credits", 0) for c in cases), 1),
                   "calls": sum(len(c.get("sie_calls", [])) for c in cases)},
@@ -112,8 +124,8 @@ def _state() -> dict[str, Any]:
 
 
 def _case_payload(case: dict[str, Any]) -> dict[str, Any]:
-    ag = S.boot()
-    return {**case, "review_items": [i for i in ag.review.items if i["case"] == case["case_id"]]}
+    ag = S.agent
+    return {**case, "review_items": [i for i in (ag.review.items if ag else []) if i["case"] == case["case_id"]]}
 
 
 @app.get("/api/state")
@@ -147,7 +159,6 @@ async def upload(request: Request, name: str) -> dict[str, Any]:
 def process(name: str) -> StreamingResponse:
     path = _safe(name)
     q: queue.Queue = queue.Queue()
-    ag = S.boot()
 
     def listener(call: dict[str, Any]) -> None:
         q.put({"type": "sie", **call})
@@ -158,6 +169,7 @@ def process(name: str) -> StreamingResponse:
         with LOCK:
             sie.USAGE.listeners.append(listener)
             try:
+                ag = S.boot()  # retries startup if the first attempt failed
                 ag.review.items = [i for i in ag.review.items if i["case"] != path.stem]
                 ag.review.save()
                 ag.approvals[:] = [a for a in ag.approvals if a["case"] != path.stem]
@@ -186,7 +198,9 @@ def process(name: str) -> StreamingResponse:
 @app.post("/api/review/{rid}/resolve")
 async def resolve(rid: str, request: Request) -> dict[str, Any]:
     body = await request.json()
-    ag = S.boot()
+    ag = S.agent
+    if ag is None:
+        raise HTTPException(503, "engine not ready")
     it = next((i for i in ag.review.items if i["id"] == rid), None)
     if not it:
         raise HTTPException(404, "no such review item")
@@ -207,7 +221,9 @@ async def resolve(rid: str, request: Request) -> dict[str, Any]:
 
 @app.post("/api/approvals/{aid}/approve")
 def approve(aid: str) -> dict[str, Any]:
-    ag = S.boot()
+    ag = S.agent
+    if ag is None:
+        raise HTTPException(503, "engine not ready")
     a = next((x for x in ag.approvals if x["id"] == aid), None)
     if not a:
         raise HTTPException(404, "no such approval")
@@ -221,7 +237,10 @@ def approve(aid: str) -> dict[str, Any]:
 def reset() -> dict[str, Any]:
     with LOCK:
         ReviewQueue().reset()
-        S.reset()
+        try:
+            S.reset()
+        except Exception as e:
+            S.engine, S.error = "error", f"{type(e).__name__}: {e}"
     return {"ok": True}
 
 
@@ -239,6 +258,7 @@ app.mount("/", StaticFiles(directory=STATIC, html=True), name="static")
 def run(host: str = "127.0.0.1", port: int = 8000, open_browser: bool = True) -> None:
     import uvicorn
 
+    threading.Thread(target=S.warm, daemon=True).start()
     if open_browser:
         threading.Timer(1.2, lambda: __import__("webbrowser").open(f"http://{host}:{port}")).start()
     uvicorn.run(app, host=host, port=port, log_level="warning")

@@ -37,9 +37,21 @@ function toast(msg, ms = 2800) {
 }
 
 /* ---------- shell ---------- */
+let pollTimer = null;
 async function refresh() {
-  S = await api("/api/state");
-  renderStats(); renderInbox(); renderTabs();
+  try { S = await api("/api/state"); }
+  catch (e) { $("#banner").innerHTML = `<div class="note" style="margin:0 0 14px">Could not reach the local server: ${esc(e.message)}</div>`; return; }
+  renderStats(); renderInbox(); renderTabs(); renderBanner();
+}
+function renderBanner() {
+  const en = S.engine || { status: "ready" }; const b = $("#banner");
+  clearTimeout(pollTimer);
+  if (en.status === "starting") {
+    b.innerHTML = `<div class="note" style="margin:0 0 14px;background:var(--blue-soft);color:var(--accent)">Warming up the SIE models (embedding the catalogue). A first live run can take a minute or two while models start.</div>`;
+    pollTimer = setTimeout(refresh, 2500);
+  } else if (en.status === "error") {
+    b.innerHTML = `<div class="note" style="margin:0 0 14px;background:var(--red-soft);color:var(--red)"><b>SIE engine failed to start.</b> ${esc(en.error || "")}<br>Check SIE_API_KEY (in this terminal or in a .env file in the repo folder), then press <b>Process</b> to retry.</div>`;
+  } else b.innerHTML = "";
 }
 function renderStats() {
   const s = S.stats;
