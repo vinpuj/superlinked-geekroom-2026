@@ -164,3 +164,7 @@ pre.json { background: var(--soft); border-radius: 12px; padding: 14px; overflow
 .actions { flex: none; }
 @media (max-width: 1560px) { .brand p { display: none; } }
 @media (max-width: 1280px) { .pill { padding: 4px 8px; font-size: 11px; } }
+
+.trace-h { margin-top: 14px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; display: flex; gap: 8px; align-items: center; }
+.trace-h b { color: var(--ink); }
+.trace { margin-top: 8px; max-height: 320px; }

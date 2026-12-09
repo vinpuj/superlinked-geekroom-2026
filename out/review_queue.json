@@ -1,11 +1,1 @@
-[
-  {
-    "case": "05_graffiti_kachha_bill",
-    "kind": "rule_hold",
-    "reason": "No purchase order found for this supplier and these items; cannot three-way match.; Unregistered supplier, payout ₹4,800 above the ₹2,000 limit: needs owner sign-off and a proper bill.",
-    "candidates": [],
-    "supplier": "SUP-310",
-    "id": "REV-001",
-    "status": "open"
-  }
-]
+[]

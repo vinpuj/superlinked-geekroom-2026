@@ -85,11 +85,12 @@ function renderView() {
       <button class="btn primary small" style="margin-left:auto" id="go" ${running.has(f.id) ? "disabled" : ""}>${running.has(f.id) ? "Working..." : c ? "Reprocess" : "Process"}</button>
     </div>
     <div class="stepper" id="stepper" style="margin-top:14px">${STAGES.map((s) => `<span class="step ${c ? "on" : ""}" data-s="${s}">${s}</span>`).join("")}</div>
-    <div class="trace" id="trace"></div></div>
+    <div class="trace-h" id="traceH"></div><div class="trace" id="trace"></div></div>
     <div id="result">${c ? caseHTML(c, f) : inputOnly(f)}</div></div>`;
   $("#go").onclick = () => run(f.id);
   const tr = $("#trace");
-  if (running.has(f.id) && liveTrace[f.id]) { liveTrace[f.id].forEach((e) => tr.appendChild(traceRow(e))); applyStages(liveTrace[f.id]); }
+  if (running.has(f.id) && liveTrace[f.id]) { liveTrace[f.id].forEach((e) => tr.appendChild(traceRow(e))); applyStages(liveTrace[f.id]); traceHead(liveTrace[f.id], true); }
+  else if (c) { c.sie_calls.forEach((e) => tr.appendChild(traceRow(e))); traceHead(c.sie_calls, false); }
   wireCase(f);
 }
 
@@ -141,8 +142,7 @@ function caseHTML(c, f) {
     <div class="card sec"><h3>Rules &amp; why</h3><div class="rules">${c.rules.map((r) => `<div class="rule"><span class="id">${esc(r.id)}</span><span><span class="chip ${({ pass: "green", info: "blue", partial: "amber", hold: "red", ask: "violet" })[r.outcome]}">${esc(r.outcome)}</span></span><span>${esc(r.detail)}</span></div>`).join("")}</div></div>
     ${c.messages.length ? `<div class="card sec"><h3>Outgoing messages &middot; guarded before send</h3>${c.messages.map(msgHTML).join("")}</div>` : ""}
     ${(c.approvals || []).length || (c.review_items || []).length ? `<div class="card sec" id="gate"><h3>Needs a person</h3>${gateHTML(c)}</div>` : ""}
-    <div class="card sec"><details><summary>SIE calls (${c.sie_calls.length}) &middot; ${c.sie_credits} credits</summary><div class="trace" style="max-height:none;margin-top:10px">${c.sie_calls.map((e) => traceRow(e).outerHTML).join("")}</div></details>
-      <details style="margin-top:10px"><summary>Structured JSON</summary><pre class="json">${esc(JSON.stringify(c, null, 2))}</pre></details></div>
+    <div class="card sec"><details><summary>Structured JSON</summary><pre class="json">${esc(JSON.stringify(c, null, 2))}</pre></details></div>
   </div>`;
 }
 
@@ -218,10 +218,15 @@ async function renderProof() {
 }
 
 /* ---------- running ---------- */
+function traceHead(events, live) {
+  const h = $("#traceH"); if (!h) return;
+  const cr = events.reduce((a, e) => a + (e.credits || 0), 0);
+  h.innerHTML = `Model calls on SIE ${live ? '<span class="chip blue">live</span>' : ""} <b>${events.length}</b> &middot; ${cr ? Math.round(cr * 10) / 10 + " credits" : "served from cache, 0 credits"}`;
+}
 function traceRow(e) {
   const d = document.createElement("div");
   const task = String(e.task).replace(" (cached)", "");
-  d.innerHTML = `<span class="m">${esc(e.model.split("/").pop())}</span><span>${esc(TASK_LABEL[task] || task)}${String(e.task).includes("cached") ? " (cached)" : ""}</span><span class="c">${e.credits ? e.credits + " cr" : ""}</span>`;
+  d.innerHTML = `<span class="m">${esc(e.model.split("/").pop())}</span><span>${esc(e.model.includes("Guard") && task === "generate" ? "Guard verdict" : (TASK_LABEL[task] || task))}${String(e.task).includes("cached") ? " (cached)" : ""}</span><span class="c">${e.credits ? e.credits + " cr" : ""}</span>`;
   return d;
 }
 function stageOf(e, seen) {
@@ -247,7 +252,7 @@ function run(id) {
       const ev = JSON.parse(m.data);
       if (ev.type === "sie") {
         liveTrace[id].push(ev);
-        if (sel === id && tab === "case") { const tr = $("#trace"); if (tr) { tr.appendChild(traceRow(ev)); tr.scrollTop = tr.scrollHeight; } applyStages(liveTrace[id]); }
+        if (sel === id && tab === "case") { const tr = $("#trace"); if (tr) { tr.appendChild(traceRow(ev)); tr.scrollTop = tr.scrollHeight; } applyStages(liveTrace[id]); traceHead(liveTrace[id], true); }
       } else {
         es.close(); running.delete(id);
         if (ev.type === "done") cases[id] = ev.case; else toast("Error: " + ev.message, 6000);
