@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koffee-with-Karan-hamper</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">&#9749;</div>
+    <div>
+      <h1>Koffee-with-Karan-hamper</h1>
+      <p>WhatsApp, voice notes, bills and UPI exports to approved transactions &middot; powered by Superlinked SIE</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="actions">
+    <button class="btn primary" id="runAll">Run all</button>
+    <button class="btn" id="reset">Reset</button>
+    <button class="btn" id="theme" title="Toggle light / dark">Theme</button>
+  </div>
+</header>
+<div class="shell">
+  <aside class="card side">
+    <h2><span>Inbox</span><span id="inboxCount"></span></h2>
+    <div id="inbox"></div>
+    <div class="drop" id="drop">Drop a voice note, PDF, photo, CSV or chat export here</div>
+  </aside>
+  <main class="main">
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="case">Case</button>
+      <button class="tab" data-tab="queue">Review &amp; approvals<span class="n" id="queueN" hidden></span></button>
+      <button class="tab" data-tab="proof">Proof</button>
+    </nav>
+    <div id="view"></div>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

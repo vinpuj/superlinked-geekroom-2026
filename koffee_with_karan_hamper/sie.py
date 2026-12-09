@@ -38,9 +38,13 @@ M_TRANSLATE = "tencent/Hy-MT2-1.8B"
 class Usage:
     def __init__(self) -> None:
         self.calls: list[dict[str, Any]] = []
+        self.listeners: list[Any] = []  # the web UI subscribes here to stream live model calls
 
     def add(self, model: str, task: str, credits: float, ms: float) -> None:
-        self.calls.append({"model": model, "task": task, "credits": credits, "ms": round(ms)})
+        call = {"model": model, "task": task, "credits": credits, "ms": round(ms)}
+        self.calls.append(call)
+        for fn in list(self.listeners):
+            fn(call)
 
     def summary(self) -> dict[str, Any]:
         by_model: dict[str, dict[str, float]] = defaultdict(lambda: {"calls": 0, "credits": 0.0})

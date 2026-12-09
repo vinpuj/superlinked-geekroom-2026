@@ -3,10 +3,13 @@ name = "koffee-with-karan-hamper"
 version = "0.1.0"
 description = "Koffee-with-Karan-hamper: an agent that turns WhatsApp orders, voice notes, bills and UPI exports into approved transactions, built on Superlinked SIE."
 requires-python = ">=3.12"
-dependencies = ["sie-sdk", "httpx", "rich", "pillow", "reportlab"]
+dependencies = ["sie-sdk", "httpx", "rich", "pillow", "reportlab", "fastapi", "uvicorn"]
 
 [project.scripts]
 koffee-with-karan-hamper = "koffee_with_karan_hamper.cli:main"
 
 [tool.setuptools]
-packages = ["koffee_with_karan_hamper"]
+packages = ["koffee_with_karan_hamper", "koffee_with_karan_hamper.web"]
+
+[tool.setuptools.package-data]
+"koffee_with_karan_hamper.web" = ["static/*"]

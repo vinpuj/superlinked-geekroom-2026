@@ -93,7 +93,7 @@ class Agent:
         matches.append({"role": "customer", **cm.to_dict()})
         if cm.status != "matched":
             unresolved = True
-            self._queue(cid, "customer", "Could not identify the customer.", [c.__dict__ for c in cm.candidates])
+            self._queue(cid, "customer", "Could not identify the customer.", [c.__dict__ for c in cm.candidates], reference=who_query, store="customer")
         cust = self.m.cust[cm.best.id] if cm.best else None
 
         # 2. What do they want?
@@ -108,7 +108,7 @@ class Agent:
             if pm.status != "matched" or not qty:
                 unresolved = True
                 clarify_options = [c.name for c in pm.candidates[:2] if c.evidence.get("rerank", 0) >= 0.30]
-                self._queue(cid, "product", f"{NO_MATCH}: '{it['reference']}'", [c.__dict__ for c in pm.candidates], qty=qty)
+                self._queue(cid, "product", f"{NO_MATCH}: '{it['reference']}'", [c.__dict__ for c in pm.candidates], qty=qty, reference=it["reference"], store="product")
                 lines.append({"reference": it["reference"], "qty": qty, "status": "needs_clarification", "candidates": [c.id for c in pm.candidates[:2]]})
                 continue
             sku = self.m.sku[pm.best.id]
@@ -173,7 +173,7 @@ class Agent:
         case["approvals"] = []
         if ok_lines and status in ("ready_for_approval", "partial_ready_for_approval"):
             case["approvals"].append(self._approval(cid, "confirm_order_and_raise_purchase_orders", round(order_total, 2), cust["id"] if cust else "?",
-                                                    f"{sum(l['qty_fillable'] for l in ok_lines)} units across {len(ok_lines)} lines"))
+                                                    f"{sum(l['qty_fillable'] for l in ok_lines)} units across {len(ok_lines)} line{'s' if len(ok_lines) != 1 else ''}"))
         if status == "hold":
             self._queue(cid, "rule_hold", "; ".join(reasons), [], customer=cust["id"] if cust else None)
 
@@ -204,7 +204,7 @@ class Agent:
         hint = None
         if unresolved:
             self._queue(cid, "supplier", f"{NO_MATCH}: '{rec.get('supplier_name')}' on {item['file']}", [c.__dict__ for c in sm.candidates],
-                        amount=rec.get("grand_total"), note=item.get("forwarded_note"))
+                        amount=rec.get("grand_total"), note=item.get("forwarded_note"), reference=rec.get("supplier_name"), store="supplier")
 
         # 2. Line items -> catalogue
         lines: list[dict[str, Any]] = []
@@ -297,7 +297,7 @@ class Agent:
             mm = self.matcher.match(r["counterparty_text"], store)
             row = {**r, "match": mm.to_dict(), "action": ""}
             if mm.status != "matched":
-                rid = self._queue(cid, "bank_row", f"{NO_MATCH}: '{r['counterparty_text']}' ({rl.inr(r['amount'])} {r['direction']})", [c.__dict__ for c in mm.candidates], ref=r["ref"])
+                rid = self._queue(cid, "bank_row", f"{NO_MATCH}: '{r['counterparty_text']}' ({rl.inr(r['amount'])} {r['direction']})", [c.__dict__ for c in mm.candidates], ref=r["ref"], reference=r["counterparty_text"], store=store)
                 row["action"] = f"review {rid}"
             elif r["direction"] == "credit":
                 cust = self.m.cust[mm.best.id]

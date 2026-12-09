@@ -45,7 +45,15 @@ Confidence for a match is: the cross-encoder says the candidate is plausible, an
 
 Money safety: nothing is ever executed by the agent. Order confirmations and supplier payouts are staged as `APR-xxx` approvals; `koffee-with-karan-hamper approve APR-001` is the human step (mock API, nothing real moves).
 
-## Run it
+## Web UI
+
+```bash
+koffee-with-karan-hamper serve
+```
+
+Opens http://127.0.0.1:8000. Pick an inbox item (or press **Run all**) and watch the pipeline run: each SIE model call streams in live, then the case opens up as what came in, what the agent read, the extracted record with per-field confidence, every match with its evidence, the rules and why, the guarded replies, and the approval gate. The **Review & approvals** tab holds what the agent refused to guess; picking a candidate teaches it an alias and reprocesses the case. The **Proof** tab shows the eval. Drag any voice note, PDF, photo, CSV or chat export onto the inbox to try your own. **Reset** clears learned aliases and approvals so the demo is repeatable. The CLI below does the same work without the browser.
+
+## Run it (CLI)
 
 Needs Python 3.12+ and a SIE Serverless key from console.superlinked.com.
 

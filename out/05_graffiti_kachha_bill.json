@@ -82,15 +82,38 @@
       "reference": "GRAFFITI VENDOR",
       "query": "GRAFFITI VENDOR",
       "store": "supplier",
-      "status": "no_confident_match",
-      "reason": "ambiguous",
-      "message": "No confident match found (ambiguous between SUP-311 Grafitti Wall Art Studio vs SUP-310 Graffiti Walls Decor)",
-      "best": null,
+      "status": "matched",
+      "reason": "confident",
+      "message": "SUP-310 (99% confidence)",
+      "best": {
+        "id": "SUP-310",
+        "name": "Graffiti Walls Decor",
+        "confidence": 0.988,
+        "evidence": {
+          "dense": 0.517,
+          "sparse": 1.0,
+          "lexical": 1.0,
+          "hybrid": 0.758,
+          "rerank": 0.998
+        }
+      },
       "candidates": [
+        {
+          "id": "SUP-310",
+          "name": "Graffiti Walls Decor",
+          "confidence": 0.988,
+          "evidence": {
+            "dense": 0.517,
+            "sparse": 1.0,
+            "lexical": 1.0,
+            "hybrid": 0.758,
+            "rerank": 0.998
+          }
+        },
         {
           "id": "SUP-311",
           "name": "Grafitti Wall Art Studio",
-          "confidence": 0.33,
+          "confidence": 0.008,
           "evidence": {
             "dense": 0.464,
             "sparse": 0.0,
@@ -100,26 +123,14 @@
           }
         },
         {
-          "id": "SUP-310",
-          "name": "Graffiti Walls Decor",
-          "confidence": 0.259,
-          "evidence": {
-            "dense": 0.435,
-            "sparse": 0.0,
-            "lexical": 0.393,
-            "hybrid": 0.335,
-            "rerank": 0.507
-          }
-        },
-        {
-          "id": "SUP-117",
-          "name": "Sai Phool Wala Bouquets",
+          "id": "SUP-238",
+          "name": "TechMart Peripherals Pvt Ltd",
           "confidence": 0.0,
           "evidence": {
-            "dense": 0.356,
-            "sparse": 1.0,
-            "lexical": 0.029,
-            "hybrid": 0.387,
+            "dense": 0.41,
+            "sparse": 0.0,
+            "lexical": 0.054,
+            "hybrid": 0.221,
             "rerank": 0.0
           }
         }
@@ -195,6 +206,16 @@
       "id": "R-MATH",
       "outcome": "pass",
       "detail": "Line amounts and totals reconcile."
+    },
+    {
+      "id": "R-3WAY",
+      "outcome": "hold",
+      "detail": "No purchase order found for this supplier and these items; cannot three-way match."
+    },
+    {
+      "id": "R-UNREG",
+      "outcome": "hold",
+      "detail": "Unregistered supplier, payout ₹4,800 above the ₹2,000 limit: needs owner sign-off and a proper bill."
     }
   ],
   "money": {
@@ -202,17 +223,13 @@
     "paid_per_ledger": 0.0,
     "payable": 4800.0
   },
-  "supplier_hint": {
-    "supplier": "SUP-310",
-    "basis": "catalogue links GFT-4001 to SUP-310",
-    "accepted": false
-  },
   "decision": {
-    "status": "needs_review",
+    "status": "hold",
     "reasons": [
-      "No confident match found (ambiguous between SUP-311 Grafitti Wall Art Studio vs SUP-310 Graffiti Walls Decor)"
+      "No purchase order found for this supplier and these items; cannot three-way match.",
+      "Unregistered supplier, payout ₹4,800 above the ₹2,000 limit: needs owner sign-off and a proper bill."
     ],
-    "summary": "Bill from GRAFFITI VENDOR: the agent will not guess the vendor; routed to a person with the candidates."
+    "summary": "Bill from Graffiti Walls Decor is held by a rule; no payment staged."
   },
   "approvals": [],
   "messages": [
@@ -220,7 +237,7 @@
       "to": "internal:owner",
       "language": "en",
       "kind": "order_hold",
-      "text": "[Koffee-with-Karan-hamper] Needs a person. Bill (no number), ₹4,800: No confident match found (ambiguous between SUP-311 Grafitti Wall Art Studio vs SUP-310 Graffiti Walls Decor)",
+      "text": "[Koffee-with-Karan-hamper] Needs a person. Bill (no number), ₹4,800: No purchase order found for this supplier and these items; cannot three-way match.; Unregistered supplier, payout ₹4,800 above the ₹2,000 limit: needs owner sign-off and a proper bill.",
       "source": "internal notice (no LLM)",
       "numeric_check": {
         "ok": true,
@@ -263,8 +280,8 @@
     },
     {
       "model": "Qwen/Qwen3-Reranker-4B",
-      "task": "rerank (cached)",
-      "credits": 0.0
+      "task": "rerank",
+      "credits": 1.0
     },
     {
       "model": "BAAI/bge-m3",
@@ -292,5 +309,5 @@
       "credits": 0.0
     }
   ],
-  "sie_credits": 0.0
+  "sie_credits": 1.0
 }

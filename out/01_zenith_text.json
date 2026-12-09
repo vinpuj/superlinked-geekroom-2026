@@ -270,7 +270,7 @@
       "action": "confirm_order_and_raise_purchase_orders",
       "amount_inr": 137200.0,
       "payee": "CUST-001",
-      "detail": "50 units across 1 lines",
+      "detail": "50 units across 1 line",
       "status": "pending_human_approval"
     }
   ],

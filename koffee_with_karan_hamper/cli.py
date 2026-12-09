@@ -155,6 +155,12 @@ def cmd_approve(args: argparse.Namespace) -> None:
     console.print(f"[green]{args.id} approved[/]: {a['action']} ₹{a['amount_inr']:,.0f} → {a['payee']} (mock API call recorded; nothing real moved)")
 
 
+def cmd_serve(args: argparse.Namespace) -> None:
+    from .web.server import run
+    console.print(f"[bold]Koffee-with-Karan-hamper UI[/] on http://{args.host}:{args.port}  (Ctrl+C to stop)")
+    run(args.host, args.port, open_browser=not args.no_browser)
+
+
 def cmd_eval(args: argparse.Namespace) -> None:
     sys.path.insert(0, str(ROOT))  # eval/ lives at the repo root, not in the installed package
     from eval.run_eval import run
@@ -176,6 +182,8 @@ def main() -> None:
     rs = sub.add_parser("resolve"); rs.add_argument("id"); rs.add_argument("target"); rs.set_defaults(fn=cmd_resolve)
     ap_ = sub.add_parser("approve"); ap_.add_argument("id"); ap_.set_defaults(fn=cmd_approve)
     sub.add_parser("eval").set_defaults(fn=cmd_eval)
+    sv = sub.add_parser("serve"); sv.add_argument("--host", default="127.0.0.1"); sv.add_argument("--port", type=int, default=8000)
+    sv.add_argument("--no-browser", action="store_true"); sv.set_defaults(fn=cmd_serve)
     a = ap.parse_args()
     a.fn(a)
 

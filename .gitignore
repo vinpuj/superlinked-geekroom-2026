@@ -6,3 +6,4 @@ data/.cache/
 .env
 koffee_with_karan_hamper.egg-info/
 giftdesk.egg-info/
+out/learned_aliases.json
