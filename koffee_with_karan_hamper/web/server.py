@@ -94,7 +94,7 @@ def _inbox() -> list[Path]:
 
 def _file_info(p: Path) -> dict[str, Any]:
     kind = KIND_BY_EXT.get(p.suffix.lower(), "file")
-    info: dict[str, Any] = {"name": p.name, "id": p.stem, "kind": kind, "size": p.stat().st_size, "url": f"/api/file/{p.name}"}
+    info: dict[str, Any] = {"name": p.name, "id": p.stem, "kind": kind, "size": p.stat().st_size, "url": f"/api/file/{p.name}?v={p.stat().st_mtime_ns}"}
     meta = p.with_suffix(".meta.json")
     if meta.exists():
         info["meta"] = json.loads(meta.read_text(encoding="utf-8"))
@@ -143,7 +143,7 @@ def get_case(cid: str) -> dict[str, Any]:
 @app.get("/api/file/{name}")
 def get_file(name: str) -> FileResponse:
     p = _safe(name)
-    return FileResponse(p, media_type=mimetypes.guess_type(p.name)[0] or "application/octet-stream")
+    return FileResponse(p, media_type=mimetypes.guess_type(p.name)[0] or "application/octet-stream", headers={"Cache-Control": "no-cache"})
 
 
 @app.post("/api/upload")
